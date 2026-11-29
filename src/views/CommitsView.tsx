@@ -125,7 +125,7 @@ export function CommitsView() {
                       "mt-3 w-full rounded-t-[6px] p-3 flex flex-col items-center justify-between border border-b-0",
                       heightClass,
                       rank === 1
-                        ? "bg-[#1e4b7a]/10 border-[#1e4b7a]/25 dark:bg-[#5d95ce]/14 dark:border-[#5d95ce]/25"
+                        ? "bg-[#2563EB]/10 border-[#2563EB]/25 dark:bg-[#5d95ce]/14 dark:border-[#5d95ce]/25"
                         : "bg-[var(--bg-subtle)]/75 border-[var(--border-hairline)]"
                     )}
                   >
@@ -133,7 +133,7 @@ export function CommitsView() {
                       className={cn(
                         "rounded-full px-2 py-0.5 font-mono text-[11px] font-bold",
                         rank === 1
-                          ? "bg-[#1e4b7a] text-white"
+                          ? "bg-[#2563EB] text-white"
                           : "bg-[var(--bg-surface)] text-[var(--text-secondary)]"
                       )}
                     >
@@ -197,7 +197,7 @@ export function CommitsView() {
                       </div>
                     </div>
                     <div className="mt-1.5">
-                      <ProgressBar pct={pct} colorClass="bg-[#1e4b7a] dark:bg-[#5d95ce]" heightClass="h-1.5" />
+                      <ProgressBar pct={pct} colorClass="bg-[#2563EB] dark:bg-[#5d95ce]" heightClass="h-1.5" />
                     </div>
                   </div>
                 </div>
@@ -242,7 +242,7 @@ export function CommitsView() {
                         intensity === 0 && "bg-slate-200/70 dark:bg-slate-800/80",
                         intensity === 1 && "bg-[#bdd3e7] dark:bg-[#1e354d]",
                         intensity === 2 && "bg-[#7ba7d0] dark:bg-[#2a547d]",
-                        intensity === 3 && "bg-[#1e4b7a] dark:bg-[#5d95ce] dark:bg-[#1e4b7a]",
+                        intensity === 3 && "bg-[#2563EB] dark:bg-[#5d95ce] dark:bg-[#2563EB]",
                         intensity === 4 && "bg-[#1a436e] dark:bg-[#77afe6]"
                       )}
                     />
@@ -264,7 +264,7 @@ export function CommitsView() {
           {RECENT_COMMITS.map((cm) => (
             <div
               key={cm.sha}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 hover:bg-[var(--bg-subtle)]/40 transition-colors"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 hover:bg-transparent transition-colors"
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">

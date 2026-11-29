@@ -153,7 +153,7 @@ export function UsersAccessView() {
                     <button
                       type="button"
                       onClick={() => handleAccessRequest(req.id, "approve")}
-                      className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#14161a] dark:bg-[#eceef2] hover:opacity-90 px-3.5 py-2 text-[13px] font-semibold text-white dark:text-[#14161a] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#191f28] dark:bg-[#f2f4f7] hover:opacity-90 px-3.5 py-2 text-[13px] font-semibold text-white dark:text-[#191f28] cursor-pointer"
                     >
                       <Check className="size-3.5" />
                       {req.requiresTwoPerson && req.approvalsCount === 0 ? "1차 승인" : "최종 승인"}
@@ -198,7 +198,7 @@ export function UsersAccessView() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/45 text-[12px] font-semibold text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--border-hairline)] bg-transparent text-[12px] font-semibold text-[var(--text-muted)]">
                   <th className="py-3 pl-5 pr-3">사용자</th>
                   <th className="py-3 px-3">부서 / 역할</th>
                   <th className="py-3 px-3">계정 상태</th>
@@ -208,7 +208,7 @@ export function UsersAccessView() {
               </thead>
               <tbody className="divide-y divide-[var(--border-hairline)] text-[13.5px]">
                 {filteredUsers.map((u) => (
-                  <tr key={u.id} className="hover:bg-[var(--bg-subtle)]/45 transition-colors">
+                  <tr key={u.id} className="hover:bg-transparent transition-colors">
                     <td className="py-3.5 pl-5 pr-3">
                       <div className="font-bold text-[var(--text-primary)]">
                         {u.name}{" "}
@@ -274,7 +274,7 @@ export function UsersAccessView() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/45 text-[12px] font-semibold text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--border-hairline)] bg-transparent text-[12px] font-semibold text-[var(--text-muted)]">
                   <th className="py-3 pl-5 pr-3">권한 항목</th>
                   <th className="py-3 px-4 text-center">Owner</th>
                   <th className="py-3 px-4 text-center">Maintainer</th>

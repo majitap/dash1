@@ -1,24 +1,28 @@
 import React, { useEffect } from "react"
-import { ArrowDownRight, ArrowUpRight, X } from "lucide-react"
+import { X } from "lucide-react"
 import { cn } from "../../lib/format"
 
 export type BadgeTone = "success" | "danger" | "warning" | "info" | "neutral" | "accent"
 
-const TONE_STYLES: Record<BadgeTone, string> = {
-  success: "bg-emerald-700/10 text-emerald-800 dark:bg-emerald-400/12 dark:text-emerald-300 border border-emerald-700/18 dark:border-emerald-400/20",
-  danger: "bg-rose-700/10 text-rose-800 dark:bg-rose-400/14 dark:text-rose-300 border border-rose-700/20 dark:border-rose-400/22",
-  warning: "bg-amber-700/10 text-amber-900 dark:bg-amber-400/14 dark:text-amber-300 border border-amber-700/20 dark:border-amber-400/22",
-  info: "bg-[#1e4b7a]/10 text-[#1e4b7a] dark:bg-[#5d95ce]/14 dark:text-[#93c0ee] border border-[#1e4b7a]/18 dark:border-[#5d95ce]/25",
-  accent: "bg-[#d94e1f]/10 text-[#b83f16] dark:bg-[#e86335]/14 dark:text-[#f59c7d] border border-[#d94e1f]/20 dark:border-[#e86335]/25",
-  neutral: "bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-hairline)]",
+/**
+ * Quiet Stripe / Toss inline status label — NO pastel rectangle boxes!
+ * Uses calm plain text + tiny 6px dot only when meaningful; red/amber stand out immediately on white.
+ */
+const TEXT_TONE: Record<BadgeTone, string> = {
+  success: "text-[var(--text-secondary)]",
+  danger: "text-[#e11d48] dark:text-[#fb7185] font-semibold",
+  warning: "text-[#b45309] dark:text-[#fbbf24] font-medium",
+  info: "text-[#2563eb] dark:text-[#60a5fa] font-medium",
+  accent: "text-[#191f28] dark:text-[#f2f4f7] font-semibold",
+  neutral: "text-[var(--text-muted)]",
 }
 
-const DOT_STYLES: Record<BadgeTone, string> = {
-  success: "bg-emerald-600 dark:bg-emerald-400",
-  danger: "bg-rose-600 dark:bg-rose-400",
-  warning: "bg-amber-600 dark:bg-amber-400",
-  info: "bg-[#1e4b7a] dark:bg-[#5d95ce]",
-  accent: "bg-[#d94e1f] dark:bg-[#e86335]",
+const DOT_TONE: Record<BadgeTone, string> = {
+  success: "bg-emerald-500",
+  danger: "bg-[#e11d48] dark:bg-[#fb7185]",
+  warning: "bg-amber-500",
+  info: "bg-[#2563eb] dark:bg-[#60a5fa]",
+  accent: "bg-[#191f28] dark:bg-[#f2f4f7]",
   neutral: "bg-slate-400",
 }
 
@@ -38,8 +42,8 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[4px] px-2 py-0.5 text-[11.5px] font-medium whitespace-nowrap leading-snug",
-        TONE_STYLES[tone],
+        "inline-flex items-center gap-1.5 text-[12.5px] whitespace-nowrap leading-none",
+        TEXT_TONE[tone],
         className
       )}
     >
@@ -47,10 +51,10 @@ export function StatusBadge({
         <span className="relative flex size-1.5 shrink-0">
           {pulse && (
             <span
-              className={cn("absolute inline-flex h-full w-full animate-ping rounded-full opacity-60", DOT_STYLES[tone])}
+              className={cn("absolute inline-flex h-full w-full animate-ping rounded-full opacity-55", DOT_TONE[tone])}
             />
           )}
-          <span className={cn("relative inline-flex size-1.5 rounded-full", DOT_STYLES[tone])} />
+          <span className={cn("relative inline-flex size-1.5 rounded-full", DOT_TONE[tone])} />
         </span>
       )}
       {label}
@@ -60,9 +64,9 @@ export function StatusBadge({
 
 export function Sparkline({
   data,
-  color = "#1E4B7A",
-  height = 28,
-  width = 88,
+  color = "#2563EB",
+  height = 24,
+  width = 76,
 }: {
   data: number[]
   color?: string
@@ -78,26 +82,24 @@ export function Sparkline({
     x: (i / (data.length - 1)) * width,
     y: height - padY - ((v - min) / span) * (height - padY * 2),
   }))
-
   const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ")
 
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="overflow-visible shrink-0">
-      <path d={d} fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx={pts[pts.length - 1].x} cy={pts[pts.length - 1].y} r="2.2" fill={color} />
+      <path d={d} fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
 
-/** Flat, restrained operational KPI cell — zero purple gradients, zero decorative icon boxes */
+/**
+ * Unboxed Stripe / Toss Metric Block — pure typography, zero card border, zero icon clutter
+ */
 export function MetricCard({
   label,
   value,
   subtext,
   delta,
   deltaPositive = true,
-  icon,
-  accent = false,
   onClick,
 }: {
   label: string
@@ -118,43 +120,41 @@ export function MetricCard({
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={onClick ? (e) => e.key === "Enter" && onClick() : undefined}
       className={cn(
-        "surface-card p-4 sm:p-5 flex flex-col justify-between gap-3",
-        accent && "border-t-2 border-t-[var(--brand-ember)]",
-        onClick && "cursor-pointer surface-card-interactive"
+        "py-4 pr-4 flex flex-col justify-between gap-2 border-b border-[var(--border-hairline)]",
+        onClick && "cursor-pointer group"
       )}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[12.5px] font-medium text-[var(--text-secondary)] truncate">
-          {label}
-        </span>
-        {icon && <span className="text-[var(--text-muted)] shrink-0">{icon}</span>}
-      </div>
+      <span className="text-[13px] font-medium text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors">
+        {label}
+      </span>
 
       <div>
         <div className="flex items-baseline gap-2.5 flex-wrap">
-          <span className="text-[26px] font-semibold leading-none tracking-[-0.025em] text-[var(--text-primary)] tabular-nums">
+          <span className="text-[30px] font-bold leading-none tracking-[-0.03em] text-[var(--text-primary)] tabular-nums">
             {value}
           </span>
           {delta && (
             <span
               className={cn(
-                "inline-flex items-center gap-0.5 text-[12px] font-medium tabular-nums",
+                "text-[12.5px] font-medium tabular-nums",
                 deltaPositive
-                  ? "text-emerald-700 dark:text-emerald-400"
-                  : "text-rose-700 dark:text-rose-400"
+                  ? "text-emerald-600 dark:text-emerald-400"
+                  : "text-[#e11d48] dark:text-[#fb7185]"
               )}
             >
-              {deltaPositive ? <ArrowUpRight className="size-3.5" /> : <ArrowDownRight className="size-3.5" />}
               {delta}
             </span>
           )}
         </div>
-        <div className="mt-1.5 text-[12px] text-[var(--text-muted)] truncate">{subtext}</div>
+        <div className="mt-2 text-[12.5px] text-[var(--text-muted)]">{subtext}</div>
       </div>
     </div>
   )
 }
 
+/**
+ * Clean Stripe / Toss Underline Text Tabs — zero grey container box!
+ */
 export function SegmentedTabs<T extends string>({
   options,
   value,
@@ -165,7 +165,7 @@ export function SegmentedTabs<T extends string>({
   onChange: (value: T) => void
 }) {
   return (
-    <div className="inline-flex shrink-0 flex-wrap items-center gap-0.5 rounded-[6px] bg-[var(--bg-subtle)] p-0.5 border border-[var(--border-hairline)]">
+    <div className="inline-flex shrink-0 flex-wrap items-center gap-4 border-b border-[var(--border-hairline)]">
       {options.map((opt) => {
         const active = opt.value === value
         return (
@@ -174,22 +174,15 @@ export function SegmentedTabs<T extends string>({
             type="button"
             onClick={() => onChange(opt.value)}
             className={cn(
-              "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[4px] px-2.5 py-1 text-[12.5px] font-medium transition-colors cursor-pointer",
+              "relative -mb-px inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap pb-2 text-[13px] transition-colors cursor-pointer",
               active
-                ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "font-semibold text-[var(--text-primary)] border-b-2 border-[var(--text-primary)]"
+                : "font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] border-b-2 border-transparent"
             )}
           >
             {opt.label}
             {opt.badge !== undefined && opt.badge > 0 && (
-              <span
-                className={cn(
-                  "rounded-[3px] px-1 text-[11px] font-mono font-semibold tabular-nums",
-                  active
-                    ? "bg-[var(--bg-subtle)] text-[var(--text-primary)]"
-                    : "text-[var(--text-muted)]"
-                )}
-              >
+              <span className="font-mono text-[11.5px] text-[var(--text-muted)] tabular-nums">
                 {opt.badge}
               </span>
             )}
@@ -200,10 +193,11 @@ export function SegmentedTabs<T extends string>({
   )
 }
 
+/** Ultra-thin 3px subtle progress track (used sparingly only for true quota/mix visuals) */
 export function ProgressBar({
   pct,
-  colorClass = "bg-[#1e4b7a] dark:bg-[#5d95ce]",
-  heightClass = "h-1.5",
+  colorClass = "bg-[#191f28] dark:bg-[#e5e7eb]",
+  heightClass = "h-[3px]",
 }: {
   pct: number
   colorClass?: string
@@ -211,18 +205,18 @@ export function ProgressBar({
 }) {
   const safe = Math.min(100, Math.max(0, pct))
   return (
-    <div className={cn("w-full overflow-hidden rounded-[2px] bg-[var(--bg-subtle)]", heightClass)}>
+    <div className={cn("w-full overflow-hidden rounded-full bg-[var(--border-hairline)]", heightClass)}>
       <div
-        className={cn("h-full rounded-[2px] transition-all duration-500", colorClass)}
+        className={cn("h-full rounded-full transition-all duration-500", colorClass)}
         style={{ width: `${safe}%` }}
       />
     </div>
   )
 }
 
+/** Minimal neutral monochrome initials — zero rainbow avatar soup */
 export function AvatarDot({
   name,
-  color = "#1E4B7A",
   size = "md",
 }: {
   name: string
@@ -239,10 +233,9 @@ export function AvatarDot({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-[5px] font-semibold text-white",
+        "inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--bg-subtle)] text-[var(--text-secondary)] font-semibold border border-[var(--border-hairline)]",
         sz
       )}
-      style={{ backgroundColor: color }}
     >
       {initials}
     </span>
@@ -279,37 +272,34 @@ export function Drawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      <div
-        className="fixed inset-0 bg-black/35 transition-opacity"
-        onClick={onClose}
-      />
-      <aside className="animate-drawer relative z-10 flex h-full w-full max-w-[540px] flex-col bg-[var(--bg-surface)] border-l border-[var(--border-hairline)] shadow-xl">
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] px-6 py-4">
+      <div className="fixed inset-0 bg-black/25 transition-opacity" onClick={onClose} />
+      <aside className="animate-drawer relative z-10 flex h-full w-full max-w-[520px] flex-col bg-[var(--bg-surface)] border-l border-[var(--border-hairline)] shadow-2xl">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] px-7 py-5">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              {badge}
-              <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-[var(--text-primary)] truncate">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--text-primary)] truncate">
                 {title}
               </h3>
+              {badge}
             </div>
             {subtitle && (
-              <p className="mt-1 text-[12.5px] text-[var(--text-muted)] truncate">{subtitle}</p>
+              <p className="mt-1 text-[13px] text-[var(--text-muted)] truncate">{subtitle}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex size-7 shrink-0 items-center justify-center rounded-[5px] text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="flex size-8 shrink-0 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             aria-label="닫기"
           >
             <X className="size-4" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div className="flex-1 overflow-y-auto px-7 py-6">{children}</div>
 
         {footer && (
-          <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/45 px-6 py-3.5">
+          <div className="border-t border-[var(--border-hairline)] px-7 py-4">
             {footer}
           </div>
         )}

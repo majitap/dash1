@@ -54,7 +54,7 @@ function Shell() {
       <Sidebar mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
       <div className="flex-1 flex flex-col min-w-0">
         <TopHeader onOpenMobile={() => setMobileOpen(true)} />
-        <main className="flex-1 mx-auto w-full max-w-[1480px] px-4 sm:px-6 lg:px-8 py-6 pb-14">
+        <main className="flex-1 mx-auto w-full max-w-[1160px] px-5 sm:px-8 py-8 pb-20">
           {renderView()}
         </main>
       </div>

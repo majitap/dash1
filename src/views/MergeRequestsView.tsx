@@ -145,7 +145,7 @@ export function MergeRequestsView() {
                   }}
                 />
                 <Bar dataKey="opened" name="신규 오픈" fill="#94A3B8" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="merged" name="머지 완료" fill="#1E4B7A" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="merged" name="머지 완료" fill="#2563EB" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -167,7 +167,7 @@ export function MergeRequestsView() {
                 </div>
                 <ProgressBar
                   pct={Math.min(100, rv.pending * 16)}
-                  colorClass={rv.pending >= 5 ? "bg-amber-500" : "bg-[#1e4b7a] dark:bg-[#5d95ce]"}
+                  colorClass={rv.pending >= 5 ? "bg-amber-500" : "bg-[#2563EB] dark:bg-[#5d95ce]"}
                 />
               </div>
             ))}
@@ -191,7 +191,7 @@ export function MergeRequestsView() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="제목, 저장소, 리뷰어 검색..."
-                className="w-52 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
+                className="w-52 rounded-[5px] border border-[var(--border-hairline)] bg-transparent pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
             <SegmentedTabs
@@ -215,7 +215,7 @@ export function MergeRequestsView() {
               <div
                 key={m.iid}
                 onClick={() => setSelectedIid(m.iid)}
-                className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 hover:bg-[var(--bg-subtle)]/45 transition-colors cursor-pointer"
+                className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 hover:bg-transparent transition-colors cursor-pointer"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -250,7 +250,7 @@ export function MergeRequestsView() {
                       <button
                         type="button"
                         onClick={() => approveMR(m.iid)}
-                        className="inline-flex items-center gap-1 rounded-[5px] bg-[#14161a] dark:bg-[#eceef2] hover:opacity-90 px-3 py-1.5 text-[12.5px] font-semibold text-white dark:text-[#14161a] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-[5px] bg-[#191f28] dark:bg-[#f2f4f7] hover:opacity-90 px-3 py-1.5 text-[12.5px] font-semibold text-white dark:text-[#191f28] cursor-pointer"
                       >
                         <CheckCircle2 className="size-3.5" />
                         승인
@@ -298,7 +298,7 @@ export function MergeRequestsView() {
                     <button
                       type="button"
                       onClick={() => approveMR(selected.iid)}
-                      className="rounded-[5px] bg-[#14161a] dark:bg-[#eceef2] hover:opacity-90 px-4 py-2 text-[13px] font-semibold text-white dark:text-[#14161a] cursor-pointer"
+                      className="rounded-[5px] bg-[#191f28] dark:bg-[#f2f4f7] hover:opacity-90 px-4 py-2 text-[13px] font-semibold text-white dark:text-[#191f28] cursor-pointer"
                     >
                       리뷰 승인하기
                     </button>

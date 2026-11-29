@@ -161,7 +161,7 @@ export function SecurityAuditView() {
               {COMPLIANCE_CHECKS.map((chk) => (
                 <div
                   key={chk.label}
-                  className="flex items-start justify-between gap-3 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 p-4"
+                  className="flex items-start justify-between gap-3 rounded-[6px] border border-[var(--border-hairline)] bg-transparent p-4"
                 >
                   <div>
                     <div className="text-[13.5px] font-bold text-[var(--text-primary)]">{chk.label}</div>
@@ -189,7 +189,7 @@ export function SecurityAuditView() {
                   value={auditQuery}
                   onChange={(e) => setAuditQuery(e.target.value)}
                   placeholder="행위자, 작업, 대상 검색..."
-                  className="w-52 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-52 rounded-[5px] border border-[var(--border-hairline)] bg-transparent pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
               <SegmentedTabs
@@ -209,7 +209,7 @@ export function SecurityAuditView() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/45 text-[12px] font-semibold text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--border-hairline)] bg-transparent text-[12px] font-semibold text-[var(--text-muted)]">
                   <th className="py-3 pl-5 pr-3">시각</th>
                   <th className="py-3 px-3">행위자</th>
                   <th className="py-3 px-3">작업 내용</th>
@@ -219,7 +219,7 @@ export function SecurityAuditView() {
               </thead>
               <tbody className="divide-y divide-[var(--border-hairline)] text-[13.5px]">
                 {filteredAudit.map((ev) => (
-                  <tr key={ev.id} className="hover:bg-[var(--bg-subtle)]/45">
+                  <tr key={ev.id} className="hover:bg-transparent">
                     <td className="py-3.5 pl-5 pr-3 font-mono text-[12.5px] text-[var(--text-muted)] whitespace-nowrap">
                       {ev.timestamp}
                     </td>

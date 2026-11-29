@@ -97,7 +97,6 @@ export function CommandPalette() {
               <div className="px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">메뉴 이동</div>
               <div className="space-y-0.5">
                 {results.navMatches.map((item) => {
-                  const Icon = item.icon
                   return (
                     <button
                       key={item.id}
@@ -109,7 +108,6 @@ export function CommandPalette() {
                       className="w-full flex items-center justify-between rounded-[5px] px-2.5 py-1.5 text-left hover:bg-[var(--bg-subtle)] cursor-pointer"
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
-                        <Icon className="size-3.5 text-[var(--text-muted)] shrink-0" />
                         <span className="text-[13px] font-medium text-[var(--text-primary)]">{item.label}</span>
                         <span className="text-[12px] text-[var(--text-muted)] truncate">{item.subtitle}</span>
                       </span>

@@ -217,7 +217,7 @@ export function ProjectsView() {
                 </div>
                 <Sparkline
                   data={p.weeklyCommits}
-                  color={LANG_COLORS[p.language] || "#1E4B7A"}
+                  color={LANG_COLORS[p.language] || "#2563EB"}
                   width={76}
                   height={28}
                 />
@@ -230,7 +230,7 @@ export function ProjectsView() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/45 text-[12px] font-semibold text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--border-hairline)] bg-transparent text-[12px] font-semibold text-[var(--text-muted)]">
                   <th className="py-3 pl-5 pr-3">저장소</th>
                   <th className="py-3 px-3">언어 / 공개</th>
                   <th className="py-3 px-3">CI 성공률</th>
@@ -244,7 +244,7 @@ export function ProjectsView() {
                   <tr
                     key={p.id}
                     onClick={() => setSelected(p)}
-                    className="hover:bg-[var(--bg-subtle)]/45 transition-colors cursor-pointer"
+                    className="hover:bg-transparent transition-colors cursor-pointer"
                   >
                     <td className="py-3.5 pl-5 pr-3">
                       <div className="font-mono font-bold text-[var(--text-primary)]">{p.path}</div>
@@ -305,7 +305,7 @@ export function ProjectsView() {
                   triggerNewPipeline(selected.path)
                   setSelected(null)
                 }}
-                className="rounded-[5px] bg-[#14161a] dark:bg-[#eceef2] hover:opacity-90 px-4 py-2 text-[13px] font-semibold text-white dark:text-[#14161a] cursor-pointer"
+                className="rounded-[5px] bg-[#191f28] dark:bg-[#f2f4f7] hover:opacity-90 px-4 py-2 text-[13px] font-semibold text-white dark:text-[#191f28] cursor-pointer"
               >
                 파이프라인 실행
               </button>

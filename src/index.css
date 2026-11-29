@@ -3,55 +3,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Swiss Operational Blueprint: Warm Paper + Graphite + Blueprint Steel + GitLab Vermilion */
-  --bg-canvas: #f5f4f0;
+  /* Toss / Stripe Calm Pure-White System */
+  --bg-canvas: #ffffff;
   --bg-surface: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-subtle: #efede8;
-  --bg-sidebar: #14161a;
-  --bg-sidebar-hover: rgba(255, 255, 255, 0.06);
-  --bg-sidebar-active: rgba(255, 255, 255, 0.11);
-  --border-hairline: #e4e2dc;
-  --border-strong: #cfccc4;
-  --text-primary: #14161a;
-  --text-secondary: #484e57;
-  --text-muted: #6e747e;
-  --accent: #1e4b7a;
-  --accent-soft: rgba(30, 75, 122, 0.08);
-  --brand-ember: #d94e1f;
-  --brand-ember-soft: rgba(217, 78, 31, 0.1);
-  --status-ok: #157a4f;
-  --status-warn: #b45309;
-  --status-crit: #c81e32;
+  --bg-subtle: #f7f8fa;
+  --bg-sidebar: #fbfcfd;
+  --border-hairline: #eceef2;
+  --border-strong: #d5d9e2;
+  --text-primary: #191f28;
+  --text-secondary: #4e5968;
+  --text-muted: #8b95a1;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --status-ok: #059669;
+  --status-warn: #d97706;
+  --status-crit: #e11d48;
 }
 
 .dark {
-  --bg-canvas: #0f1115;
-  --bg-surface: #16191f;
-  --bg-elevated: #1c2028;
-  --bg-subtle: #1e222b;
+  --bg-canvas: #0e1013;
+  --bg-surface: #0e1013;
+  --bg-elevated: #16191f;
+  --bg-subtle: #171a20;
   --bg-sidebar: #0b0d10;
-  --bg-sidebar-hover: rgba(255, 255, 255, 0.05);
-  --bg-sidebar-active: rgba(255, 255, 255, 0.1);
-  --border-hairline: #252a33;
-  --border-strong: #363d4a;
-  --text-primary: #eceef2;
-  --text-secondary: #a2aab6;
-  --text-muted: #76808f;
-  --accent: #5d95ce;
-  --accent-soft: rgba(93, 149, 206, 0.14);
-  --brand-ember: #e86335;
-  --brand-ember-soft: rgba(232, 99, 53, 0.14);
-  --status-ok: #2da874;
-  --status-warn: #e0962b;
-  --status-crit: #e54d5d;
+  --border-hairline: #20242c;
+  --border-strong: #323844;
+  --text-primary: #f2f4f7;
+  --text-secondary: #a1aab7;
+  --text-muted: #6e7785;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --status-ok: #34d399;
+  --status-warn: #fbbf24;
+  --status-crit: #fb7185;
 }
 
 @layer base {
   html {
     font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 15.5px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     color: var(--text-primary);
@@ -72,7 +64,7 @@
   }
 
   ::selection {
-    background: rgba(30, 75, 122, 0.18);
+    background: rgba(37, 99, 235, 0.14);
   }
 
   :focus-visible {
@@ -81,10 +73,11 @@
   }
 }
 
+/* Unboxed clean section wrapper — no shadow, hairline only when explicitly used */
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 .surface-card-interactive {
@@ -99,7 +92,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Slim architectural scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -110,17 +102,17 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(110, 116, 126, 0.3);
-  border-radius: 3px;
+  background: rgba(139, 149, 161, 0.28);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(110, 116, 126, 0.5);
+  background: rgba(139, 149, 161, 0.48);
 }
 
 @keyframes slideInRight {
   from {
-    transform: translateX(24px);
+    transform: translateX(20px);
     opacity: 0;
   }
   to {
@@ -156,11 +148,11 @@
 }
 
 .animate-modal {
-  animation: fadeInScale 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeInScale 0.14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-toast {
-  animation: toastIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: toastIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

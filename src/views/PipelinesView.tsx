@@ -94,7 +94,7 @@ export function PipelinesView() {
           subtext="지난 14일 평균"
           icon={<Clock className="size-[18px]" />}
           sparkData={last14.map((d) => d.p50Min)}
-          sparkColor="#1E4B7A"
+          sparkColor="#2563EB"
         />
         <MetricCard
           label="P95 상위 소요 시간"
@@ -131,7 +131,7 @@ export function PipelinesView() {
             <button
               type="button"
               onClick={() => triggerNewPipeline("frontend/web-console")}
-              className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#1E4B7A] hover:bg-[#163A5F] px-3.5 py-2 text-[13px] font-semibold text-white cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#2563EB] hover:bg-[#1D4ED8] px-3.5 py-2 text-[13px] font-semibold text-white cursor-pointer transition-colors"
             >
               <Play className="size-3.5 fill-current" />
               신규 실행
@@ -152,7 +152,7 @@ export function PipelinesView() {
                     fontSize: 12.5,
                   }}
                 />
-                <Bar dataKey="success" name="성공" stackId="a" fill="#1E4B7A" radius={[0, 0, 4, 4]} />
+                <Bar dataKey="success" name="성공" stackId="a" fill="#2563EB" radius={[0, 0, 4, 4]} />
                 <Bar dataKey="failed" name="실패" stackId="a" fill="#E11D48" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -175,7 +175,7 @@ export function PipelinesView() {
                 </div>
                 <ProgressBar
                   pct={item.ratio * 2}
-                  colorClass={idx === 0 ? "bg-rose-500" : idx === 1 ? "bg-amber-500" : "bg-[#1e4b7a] dark:bg-[#5d95ce]"}
+                  colorClass={idx === 0 ? "bg-rose-500" : idx === 1 ? "bg-amber-500" : "bg-[#2563EB] dark:bg-[#5d95ce]"}
                 />
               </div>
             ))}
@@ -200,7 +200,7 @@ export function PipelinesView() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="프로젝트, 커밋, 작성자 검색..."
-                className="w-56 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
+                className="w-56 rounded-[5px] border border-[var(--border-hairline)] bg-transparent pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
             <SegmentedTabs
@@ -219,7 +219,7 @@ export function PipelinesView() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/45 text-[12px] font-semibold text-[var(--text-muted)]">
+              <tr className="border-b border-[var(--border-hairline)] bg-transparent text-[12px] font-semibold text-[var(--text-muted)]">
                 <th className="py-3 pl-5 pr-3">상태</th>
                 <th className="py-3 px-3">파이프라인 · 커밋</th>
                 <th className="py-3 px-3">스테이지 DAG</th>
@@ -235,7 +235,7 @@ export function PipelinesView() {
                   <tr
                     key={p.id}
                     onClick={() => setSelectedId(p.id)}
-                    className="hover:bg-[var(--bg-subtle)]/50 transition-colors cursor-pointer"
+                    className="hover:bg-transparent transition-colors cursor-pointer"
                   >
                     <td className="py-3.5 pl-5 pr-3 whitespace-nowrap">
                       <StatusBadge label={meta.label} tone={meta.tone} pulse={p.status === "running"} />
@@ -299,7 +299,7 @@ export function PipelinesView() {
                         <button
                           type="button"
                           onClick={() => retryPipeline(p.id)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#1e4b7a]/30 dark:border-[#5d95ce]/35 bg-[#1e4b7a]/10 px-2.5 py-1 text-[12px] font-semibold text-[#1e4b7a] dark:text-[#93c0ee] hover:bg-[#1e4b7a]/18 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#2563EB]/30 dark:border-[#5d95ce]/35 bg-[#2563EB]/10 px-2.5 py-1 text-[12px] font-semibold text-[#2563EB] dark:text-[#93c0ee] hover:bg-[#2563EB]/18 cursor-pointer"
                         >
                           <RotateCcw className="size-3" />
                           재실행
@@ -352,7 +352,7 @@ export function PipelinesView() {
                   <button
                     type="button"
                     onClick={() => retryPipeline(selectedPipeline.id)}
-                    className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#1E4B7A] hover:bg-[#163A5F] px-4 py-2 text-[13px] font-semibold text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#2563EB] hover:bg-[#1D4ED8] px-4 py-2 text-[13px] font-semibold text-white cursor-pointer"
                   >
                     <RotateCcw className="size-3.5" />
                     실패 잡 재실행
