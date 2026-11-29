@@ -1,5 +1,10 @@
 export type PageId =
   | "overview"
+  | "infra"
+  | "cicd"
+  | "team"
+  | "governance"
+  // Legacy / deep-link aliases mapped cleanly inside DashContext
   | "pipelines"
   | "runners"
   | "incidents"
@@ -10,6 +15,8 @@ export type PageId =
   | "users-access"
   | "security-audit"
   | "storage-upgrade"
+
+export type HubId = "overview" | "infra" | "cicd" | "team" | "governance"
 
 export interface ClusterResourceState {
   cpuPct: number

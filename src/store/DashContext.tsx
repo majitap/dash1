@@ -19,6 +19,7 @@ import type {
   ActivityItem,
   AuditEvent,
   ClusterResourceState,
+  HubId,
   IncidentItem,
   IncidentStatus,
   MergeRequestItem,
@@ -36,7 +37,10 @@ import type {
 
 interface DashContextValue {
   activePage: PageId
+  activeHub: HubId
+  activeSubTab: string
   setActivePage: (page: PageId) => void
+  setSubTab: (tab: string) => void
   theme: "light" | "dark"
   toggleTheme: () => void
   liveMode: boolean
@@ -86,6 +90,10 @@ function nowStamp(): string {
 
 const VALID_PAGES: PageId[] = [
   "overview",
+  "infra",
+  "cicd",
+  "team",
+  "governance",
   "pipelines",
   "runners",
   "incidents",
@@ -98,6 +106,39 @@ const VALID_PAGES: PageId[] = [
   "storage-upgrade",
 ]
 
+function resolveHubAndTab(page: PageId): { hub: HubId; subTab: string } {
+  switch (page) {
+    case "overview":
+      return { hub: "overview", subTab: "overview" }
+    case "infra":
+    case "incidents":
+      return { hub: "infra", subTab: "incidents" }
+    case "runners":
+      return { hub: "infra", subTab: "runners" }
+    case "storage-upgrade":
+      return { hub: "infra", subTab: "storage" }
+    case "cicd":
+    case "pipelines":
+      return { hub: "cicd", subTab: "pipelines" }
+    case "merge-requests":
+      return { hub: "cicd", subTab: "mrs" }
+    case "projects":
+      return { hub: "cicd", subTab: "projects" }
+    case "team":
+    case "impact":
+      return { hub: "team", subTab: "impact" }
+    case "commits":
+      return { hub: "team", subTab: "commits" }
+    case "governance":
+    case "users-access":
+      return { hub: "governance", subTab: "users-access" }
+    case "security-audit":
+      return { hub: "governance", subTab: "security-audit" }
+    default:
+      return { hub: "overview", subTab: "overview" }
+  }
+}
+
 function getInitialPage(): PageId {
   if (typeof window === "undefined") return "overview"
   const hash = window.location.hash.replace(/^#\/?/, "") as PageId
@@ -106,6 +147,9 @@ function getInitialPage(): PageId {
 
 export function DashProvider({ children }: { children: React.ReactNode }) {
   const [activePage, setActivePageState] = useState<PageId>(getInitialPage)
+  const initialResolved = resolveHubAndTab(activePage)
+  const [activeHub, setActiveHub] = useState<HubId>(initialResolved.hub)
+  const [activeSubTab, setActiveSubTab] = useState<string>(initialResolved.subTab)
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     if (typeof window === "undefined") return "dark"
     const saved = window.localStorage.getItem("dash1-theme-v2")
@@ -130,18 +174,29 @@ export function DashProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastMessage[]>([])
 
   const setActivePage = useCallback((page: PageId) => {
+    const resolved = resolveHubAndTab(page)
     setActivePageState(page)
+    setActiveHub(resolved.hub)
+    setActiveSubTab(resolved.subTab)
     if (typeof window !== "undefined") {
       window.location.hash = page === "overview" ? "" : `#/${page}`
       window.scrollTo({ top: 0, behavior: "smooth" })
     }
   }, [])
 
+  const setSubTab = useCallback((tab: string) => {
+    setActiveSubTab(tab)
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }, [])
+
   useEffect(() => {
     const onHash = () => {
       const h = window.location.hash.replace(/^#\/?/, "") as PageId
-      if (VALID_PAGES.includes(h)) setActivePageState(h)
-      else if (!h) setActivePageState("overview")
+      const target = VALID_PAGES.includes(h) ? h : "overview"
+      const resolved = resolveHubAndTab(target)
+      setActivePageState(target)
+      setActiveHub(resolved.hub)
+      setActiveSubTab(resolved.subTab)
     }
     window.addEventListener("hashchange", onHash)
     return () => window.removeEventListener("hashchange", onHash)
@@ -603,7 +658,10 @@ export function DashProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<DashContextValue>(
     () => ({
       activePage,
+      activeHub,
+      activeSubTab,
       setActivePage,
+      setSubTab,
       theme,
       toggleTheme,
       liveMode,
@@ -640,7 +698,10 @@ export function DashProvider({ children }: { children: React.ReactNode }) {
     }),
     [
       activePage,
+      activeHub,
+      activeSubTab,
       setActivePage,
+      setSubTab,
       theme,
       toggleTheme,
       liveMode,
