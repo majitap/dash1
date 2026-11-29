@@ -305,7 +305,7 @@ export function IncidentsView() {
                     className={cn(
                       "rounded-[5px] px-3 py-1.5 text-[12.5px] font-semibold transition-colors cursor-pointer",
                       selected.status === st
-                        ? "bg-[#2563EB] text-white"
+                        ? "bg-[#737373] text-white"
                         : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
                     )}
                   >
@@ -338,7 +338,7 @@ export function IncidentsView() {
               <div className="relative pl-5 space-y-4 before:absolute before:left-[6px] before:top-2 before:bottom-2 before:w-[2px] before:bg-[var(--border-hairline)]">
                 {selected.timeline.map((entry, idx) => (
                   <div key={idx} className="relative">
-                    <span className="absolute -left-[20px] top-1.5 size-3 rounded-full bg-[#2563EB] dark:bg-[#5d95ce] ring-4 ring-[var(--bg-surface)]" />
+                    <span className="absolute -left-[20px] top-1.5 size-3 rounded-full bg-[#737373] dark:bg-[#5d95ce] ring-4 ring-[var(--bg-surface)]" />
                     <div className="flex items-center gap-2 text-[12px] text-[var(--text-muted)]">
                       <span className="font-mono font-bold text-[var(--text-primary)]">{entry.time}</span>
                       <span>·</span>
@@ -367,7 +367,7 @@ export function IncidentsView() {
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#191f28] dark:bg-[#f2f4f7] hover:opacity-90 px-3.5 py-2 text-[13px] font-semibold text-white dark:text-[#191f28] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--text-primary)] hover:opacity-90 px-3.5 py-2 text-[13px] font-semibold text-[var(--bg-canvas)] cursor-pointer"
               >
                 <Send className="size-3.5" />
                 기록

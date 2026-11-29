@@ -153,7 +153,7 @@ export function UsersAccessView() {
                     <button
                       type="button"
                       onClick={() => handleAccessRequest(req.id, "approve")}
-                      className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#191f28] dark:bg-[#f2f4f7] hover:opacity-90 px-3.5 py-2 text-[13px] font-semibold text-white dark:text-[#191f28] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--text-primary)] hover:opacity-90 px-3.5 py-2 text-[13px] font-semibold text-[var(--bg-canvas)] cursor-pointer"
                     >
                       <Check className="size-3.5" />
                       {req.requiresTwoPerson && req.approvalsCount === 0 ? "1차 승인" : "최종 승인"}

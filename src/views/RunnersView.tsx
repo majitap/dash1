@@ -22,7 +22,7 @@ import {
 } from "../components/ui/Primitives"
 
 const EXECUTOR_COLORS: Record<ExecutorType, string> = {
-  kubernetes: "#2563EB",
+  kubernetes: "#737373",
   "docker+machine": "#0EA5E9",
   "macos-vm": "#10B981",
   shell: "#F59E0B",
@@ -181,7 +181,7 @@ export function RunnersView() {
                       <span className="text-[var(--text-muted)]">CPU</span>
                       <span className="font-mono font-semibold text-[var(--text-primary)]">{r.cpuPct}%</span>
                     </div>
-                    <ProgressBar pct={r.cpuPct} colorClass={r.cpuPct > 80 ? "bg-rose-500" : "bg-[#2563EB] dark:bg-[#5d95ce]"} heightClass="h-1.5" />
+                    <ProgressBar pct={r.cpuPct} colorClass={r.cpuPct > 80 ? "bg-rose-500" : "bg-[#737373] dark:bg-[#5d95ce]"} heightClass="h-1.5" />
                   </div>
                   <div>
                     <div className="flex justify-between mb-1">
@@ -290,7 +290,7 @@ export function RunnersView() {
                     </div>
                     <ProgressBar
                       pct={Math.round((r.activeJobs / r.maxJobs) * 100)}
-                      colorClass={r.cpuPct > 80 ? "bg-rose-500" : "bg-[#2563EB] dark:bg-[#5d95ce]"}
+                      colorClass={r.cpuPct > 80 ? "bg-rose-500" : "bg-[#737373] dark:bg-[#5d95ce]"}
                       heightClass="h-1.5"
                     />
                   </td>

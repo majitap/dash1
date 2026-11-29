@@ -107,9 +107,9 @@ function getInitialPage(): PageId {
 export function DashProvider({ children }: { children: React.ReactNode }) {
   const [activePage, setActivePageState] = useState<PageId>(getInitialPage)
   const [theme, setTheme] = useState<"light" | "dark">(() => {
-    if (typeof window === "undefined") return "light"
-    const saved = window.localStorage.getItem("dash1-theme")
-    return saved === "dark" ? "dark" : "light"
+    if (typeof window === "undefined") return "dark"
+    const saved = window.localStorage.getItem("dash1-theme-v2")
+    return saved === "light" ? "light" : "dark"
   })
   const [liveMode, setLiveMode] = useState(true)
   const [commandOpen, setCommandOpen] = useState(false)
@@ -151,7 +151,7 @@ export function DashProvider({ children }: { children: React.ReactNode }) {
     const root = document.documentElement
     if (theme === "dark") root.classList.add("dark")
     else root.classList.remove("dark")
-    window.localStorage.setItem("dash1-theme", theme)
+    window.localStorage.setItem("dash1-theme-v2", theme)
   }, [theme])
 
   useEffect(() => {

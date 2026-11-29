@@ -45,7 +45,7 @@ export function StorageUpgradeView() {
   const usedPct = Math.round((baseUsedGb / quotaGb) * 100)
 
   const segments = [
-    { label: "컨테이너 레지스트리", gb: 938 - Math.round(reclaimedMb * 0.35 / 1024), color: "#2563EB" },
+    { label: "컨테이너 레지스트리", gb: 938 - Math.round(reclaimedMb * 0.35 / 1024), color: "#737373" },
     { label: "Git 저장소", gb: 684, color: "#0EA5E9" },
     { label: "CI 아티팩트", gb: 615 - Math.round(reclaimedMb * 0.45 / 1024), color: "#F59E0B" },
     { label: "패키지 · LFS", gb: 266 - Math.round(reclaimedMb * 0.2 / 1024), color: "#10B981" },
@@ -171,7 +171,7 @@ export function StorageUpgradeView() {
                         fontSize: 12.5,
                       }}
                     />
-                    <Area type="monotone" dataKey="registryGb" name="레지스트리" stackId="1" stroke="#2563EB" fill="#2563EB" fillOpacity={0.25} />
+                    <Area type="monotone" dataKey="registryGb" name="레지스트리" stackId="1" stroke="#737373" fill="#737373" fillOpacity={0.25} />
                     <Area type="monotone" dataKey="repoGb" name="Git 저장소" stackId="1" stroke="#0EA5E9" fill="#0EA5E9" fillOpacity={0.25} />
                     <Area type="monotone" dataKey="artifactsGb" name="CI 아티팩트" stackId="1" stroke="#F59E0B" fill="#F59E0B" fillOpacity={0.25} />
                   </AreaChart>
@@ -208,7 +208,7 @@ export function StorageUpgradeView() {
                         <button
                           type="button"
                           onClick={() => runStorageCleanup(c.id)}
-                          className="inline-flex items-center gap-1 rounded-[5px] border border-[#2563EB]/30 dark:border-[#5d95ce]/35 bg-[#2563EB]/10 hover:bg-[#2563EB]/18 px-3 py-1.5 text-[12px] font-semibold text-[#2563EB] dark:text-[#93c0ee] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-[5px] border border-[#737373]/30 dark:border-[#5d95ce]/35 bg-[#737373]/10 hover:bg-[#737373]/18 px-3 py-1.5 text-[12px] font-semibold text-[#737373] dark:text-[#93c0ee] cursor-pointer"
                         >
                           <Trash2 className="size-3.5" />
                           정리 실행
@@ -270,7 +270,7 @@ export function StorageUpgradeView() {
                           type="checkbox"
                           checked={item.done}
                           onChange={() => toggleUpgradeCheck(step.version, item.id)}
-                          className="mt-0.5 size-4 rounded border-slate-300 accent-[#2563EB] cursor-pointer"
+                          className="mt-0.5 size-4 rounded border-slate-300 accent-[#737373] cursor-pointer"
                         />
                         <span
                           className={cn(

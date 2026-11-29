@@ -217,7 +217,7 @@ export function ProjectsView() {
                 </div>
                 <Sparkline
                   data={p.weeklyCommits}
-                  color={LANG_COLORS[p.language] || "#2563EB"}
+                  color={LANG_COLORS[p.language] || "#737373"}
                   width={76}
                   height={28}
                 />
@@ -305,7 +305,7 @@ export function ProjectsView() {
                   triggerNewPipeline(selected.path)
                   setSelected(null)
                 }}
-                className="rounded-[5px] bg-[#191f28] dark:bg-[#f2f4f7] hover:opacity-90 px-4 py-2 text-[13px] font-semibold text-white dark:text-[#191f28] cursor-pointer"
+                className="rounded-[5px] bg-[var(--text-primary)] hover:opacity-90 px-4 py-2 text-[13px] font-semibold text-[var(--bg-canvas)] cursor-pointer"
               >
                 파이프라인 실행
               </button>

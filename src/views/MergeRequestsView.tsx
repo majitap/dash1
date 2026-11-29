@@ -145,7 +145,7 @@ export function MergeRequestsView() {
                   }}
                 />
                 <Bar dataKey="opened" name="신규 오픈" fill="#94A3B8" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="merged" name="머지 완료" fill="#2563EB" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="merged" name="머지 완료" fill="#737373" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -167,7 +167,7 @@ export function MergeRequestsView() {
                 </div>
                 <ProgressBar
                   pct={Math.min(100, rv.pending * 16)}
-                  colorClass={rv.pending >= 5 ? "bg-amber-500" : "bg-[#2563EB] dark:bg-[#5d95ce]"}
+                  colorClass={rv.pending >= 5 ? "bg-amber-500" : "bg-[#737373] dark:bg-[#5d95ce]"}
                 />
               </div>
             ))}
@@ -250,7 +250,7 @@ export function MergeRequestsView() {
                       <button
                         type="button"
                         onClick={() => approveMR(m.iid)}
-                        className="inline-flex items-center gap-1 rounded-[5px] bg-[#191f28] dark:bg-[#f2f4f7] hover:opacity-90 px-3 py-1.5 text-[12.5px] font-semibold text-white dark:text-[#191f28] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-[5px] bg-[var(--text-primary)] hover:opacity-90 px-3 py-1.5 text-[12.5px] font-semibold text-[var(--bg-canvas)] cursor-pointer"
                       >
                         <CheckCircle2 className="size-3.5" />
                         승인
@@ -298,7 +298,7 @@ export function MergeRequestsView() {
                     <button
                       type="button"
                       onClick={() => approveMR(selected.iid)}
-                      className="rounded-[5px] bg-[#191f28] dark:bg-[#f2f4f7] hover:opacity-90 px-4 py-2 text-[13px] font-semibold text-white dark:text-[#191f28] cursor-pointer"
+                      className="rounded-[5px] bg-[var(--text-primary)] hover:opacity-90 px-4 py-2 text-[13px] font-semibold text-[var(--bg-canvas)] cursor-pointer"
                     >
                       리뷰 승인하기
                     </button>
