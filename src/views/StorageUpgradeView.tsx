@@ -45,7 +45,7 @@ export function StorageUpgradeView() {
   const usedPct = Math.round((baseUsedGb / quotaGb) * 100)
 
   const segments = [
-    { label: "컨테이너 레지스트리", gb: 938 - Math.round(reclaimedMb * 0.35 / 1024), color: "#4F46E5" },
+    { label: "컨테이너 레지스트리", gb: 938 - Math.round(reclaimedMb * 0.35 / 1024), color: "#1E4B7A" },
     { label: "Git 저장소", gb: 684, color: "#0EA5E9" },
     { label: "CI 아티팩트", gb: 615 - Math.round(reclaimedMb * 0.45 / 1024), color: "#F59E0B" },
     { label: "패키지 · LFS", gb: 266 - Math.round(reclaimedMb * 0.2 / 1024), color: "#10B981" },
@@ -136,7 +136,7 @@ export function StorageUpgradeView() {
               {segments.map((seg) => (
                 <div
                   key={seg.label}
-                  className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35 px-3.5 py-2.5"
+                  className="rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35 px-3.5 py-2.5"
                 >
                   <div className="flex items-center gap-2 text-[12px] text-[var(--text-muted)]">
                     <span className="size-2.5 rounded-full" style={{ backgroundColor: seg.color }} />
@@ -171,7 +171,7 @@ export function StorageUpgradeView() {
                         fontSize: 12.5,
                       }}
                     />
-                    <Area type="monotone" dataKey="registryGb" name="레지스트리" stackId="1" stroke="#4F46E5" fill="#4F46E5" fillOpacity={0.25} />
+                    <Area type="monotone" dataKey="registryGb" name="레지스트리" stackId="1" stroke="#1E4B7A" fill="#1E4B7A" fillOpacity={0.25} />
                     <Area type="monotone" dataKey="repoGb" name="Git 저장소" stackId="1" stroke="#0EA5E9" fill="#0EA5E9" fillOpacity={0.25} />
                     <Area type="monotone" dataKey="artifactsGb" name="CI 아티팩트" stackId="1" stroke="#F59E0B" fill="#F59E0B" fillOpacity={0.25} />
                   </AreaChart>
@@ -208,7 +208,7 @@ export function StorageUpgradeView() {
                         <button
                           type="button"
                           onClick={() => runStorageCleanup(c.id)}
-                          className="inline-flex items-center gap-1 rounded-xl border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 px-3 py-1.5 text-[12px] font-semibold text-indigo-700 dark:text-indigo-300 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-[5px] border border-[#1e4b7a]/30 dark:border-[#5d95ce]/35 bg-[#1e4b7a]/10 hover:bg-[#1e4b7a]/18 px-3 py-1.5 text-[12px] font-semibold text-[#1e4b7a] dark:text-[#93c0ee] cursor-pointer"
                         >
                           <Trash2 className="size-3.5" />
                           정리 실행
@@ -257,20 +257,20 @@ export function StorageUpgradeView() {
                   <div className="space-y-2 pt-3 border-t border-[var(--border-hairline)]">
                     <div className="flex justify-between text-[12px] font-semibold text-[var(--text-muted)] mb-1">
                       <span>체크리스트</span>
-                      <span className="font-mono text-indigo-600 dark:text-indigo-400">
+                      <span className="font-mono text-[var(--accent)]">
                         {stepDone}/{step.checklist.length}
                       </span>
                     </div>
                     {step.checklist.map((item) => (
                       <label
                         key={item.id}
-                        className="flex items-start gap-2.5 rounded-xl p-2 hover:bg-[var(--bg-subtle)]/60 cursor-pointer transition-colors"
+                        className="flex items-start gap-2.5 rounded-[5px] p-2 hover:bg-[var(--bg-subtle)]/60 cursor-pointer transition-colors"
                       >
                         <input
                           type="checkbox"
                           checked={item.done}
                           onChange={() => toggleUpgradeCheck(step.version, item.id)}
-                          className="mt-0.5 size-4 rounded border-slate-300 accent-indigo-600 cursor-pointer"
+                          className="mt-0.5 size-4 rounded border-slate-300 accent-[#1e4b7a] cursor-pointer"
                         />
                         <span
                           className={cn(
@@ -300,10 +300,10 @@ export function StorageUpgradeView() {
               {BREAKING_CHANGES.map((b) => (
                 <div
                   key={b.title}
-                  className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 p-4"
+                  className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 p-4"
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-mono text-[12px] font-bold text-indigo-600 dark:text-indigo-400">
+                    <span className="font-mono text-[12px] font-bold text-[var(--accent)]">
                       GitLab {b.version}
                     </span>
                     <StatusBadge

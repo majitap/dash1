@@ -124,7 +124,7 @@ export function SecurityAuditView() {
                       <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
                         {v.scanner}
                       </span>
-                      <span className="font-mono text-[12px] text-indigo-600 dark:text-indigo-400">
+                      <span className="font-mono text-[12px] text-[var(--accent)]">
                         {v.projectPath}
                       </span>
                     </div>
@@ -144,7 +144,7 @@ export function SecurityAuditView() {
                       <button
                         type="button"
                         onClick={() => updateVulnerabilityStatus(v.id, "resolved")}
-                        className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 text-[12.5px] font-semibold text-emerald-700 dark:text-emerald-300 cursor-pointer"
+                        className="rounded-[5px] border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 text-[12.5px] font-semibold text-emerald-700 dark:text-emerald-300 cursor-pointer"
                       >
                         해결 처리
                       </button>
@@ -161,7 +161,7 @@ export function SecurityAuditView() {
               {COMPLIANCE_CHECKS.map((chk) => (
                 <div
                   key={chk.label}
-                  className="flex items-start justify-between gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 p-4"
+                  className="flex items-start justify-between gap-3 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 p-4"
                 >
                   <div>
                     <div className="text-[13.5px] font-bold text-[var(--text-primary)]">{chk.label}</div>
@@ -189,7 +189,7 @@ export function SecurityAuditView() {
                   value={auditQuery}
                   onChange={(e) => setAuditQuery(e.target.value)}
                   placeholder="행위자, 작업, 대상 검색..."
-                  className="w-52 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-indigo-500"
+                  className="w-52 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
               <SegmentedTabs

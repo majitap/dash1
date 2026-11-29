@@ -83,7 +83,7 @@ export function ProjectsView() {
               TypeScript · Go · Kotlin · Python 기반 마이크로서비스 아키텍처
             </p>
           </div>
-          <div className="flex items-center gap-1.5 rounded-xl bg-[var(--bg-subtle)] p-1 border border-[var(--border-hairline)]">
+          <div className="flex items-center gap-1.5 rounded-[5px] bg-[var(--bg-subtle)] p-1 border border-[var(--border-hairline)]">
             <button
               type="button"
               onClick={() => setViewMode("grid")}
@@ -149,7 +149,7 @@ export function ProjectsView() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="저장소 경로, 설명, 언어 검색..."
-            className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] pl-10 pr-4 py-2 text-[13.5px] text-[var(--text-primary)] focus:outline-none focus:border-indigo-500"
+            className="w-full rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] pl-10 pr-4 py-2 text-[13.5px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
           />
         </div>
         <SegmentedTabs
@@ -176,7 +176,7 @@ export function ProjectsView() {
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <FolderGit2 className="size-4 text-indigo-500 shrink-0" />
+                    <FolderGit2 className="size-4 text-[var(--accent)] shrink-0" />
                     <span className="font-mono text-[14px] font-bold text-[var(--text-primary)] truncate">
                       {p.path}
                     </span>
@@ -217,7 +217,7 @@ export function ProjectsView() {
                 </div>
                 <Sparkline
                   data={p.weeklyCommits}
-                  color={LANG_COLORS[p.language] || "#4F46E5"}
+                  color={LANG_COLORS[p.language] || "#1E4B7A"}
                   width={76}
                   height={28}
                 />
@@ -305,7 +305,7 @@ export function ProjectsView() {
                   triggerNewPipeline(selected.path)
                   setSelected(null)
                 }}
-                className="rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-[13px] font-semibold text-white cursor-pointer"
+                className="rounded-[5px] bg-[#14161a] dark:bg-[#eceef2] hover:opacity-90 px-4 py-2 text-[13px] font-semibold text-white dark:text-[#14161a] cursor-pointer"
               >
                 파이프라인 실행
               </button>
@@ -316,19 +316,19 @@ export function ProjectsView() {
         {selected && (
           <div className="space-y-5">
             <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-2xl bg-[var(--bg-subtle)]/60 p-3.5">
+              <div className="rounded-[6px] bg-[var(--bg-subtle)]/60 p-3.5">
                 <div className="text-[12px] text-[var(--text-muted)]">30일 CI 성공률</div>
                 <div className="mt-1 font-mono text-[18px] font-extrabold text-emerald-600 dark:text-emerald-400">
                   {selected.pipelineSuccess30d}%
                 </div>
               </div>
-              <div className="rounded-2xl bg-[var(--bg-subtle)]/60 p-3.5">
+              <div className="rounded-[6px] bg-[var(--bg-subtle)]/60 p-3.5">
                 <div className="text-[12px] text-[var(--text-muted)]">평균 빌드</div>
                 <div className="mt-1 font-mono text-[18px] font-extrabold text-[var(--text-primary)]">
                   {selected.avgPipelineMin}분
                 </div>
               </div>
-              <div className="rounded-2xl bg-[var(--bg-subtle)]/60 p-3.5">
+              <div className="rounded-[6px] bg-[var(--bg-subtle)]/60 p-3.5">
                 <div className="text-[12px] text-[var(--text-muted)]">30일 커밋</div>
                 <div className="mt-1 font-mono text-[18px] font-extrabold text-[var(--text-primary)]">
                   {selected.commits30d}
@@ -336,7 +336,7 @@ export function ProjectsView() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-hairline)] p-4">
+            <div className="rounded-[6px] border border-[var(--border-hairline)] p-4">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[13.5px] font-bold text-[var(--text-primary)]">스토리지 세부 점유</span>
                 <span className="font-mono text-[13px] font-bold text-[var(--text-primary)]">
@@ -361,31 +361,31 @@ export function ProjectsView() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-hairline)] p-4">
+            <div className="rounded-[6px] border border-[var(--border-hairline)] p-4">
               <div className="flex items-center gap-2 mb-3">
                 <ShieldAlert className="size-4 text-rose-500" />
                 <span className="text-[13.5px] font-bold text-[var(--text-primary)]">보안 취약점 요약</span>
               </div>
               <div className="grid grid-cols-4 gap-2 text-center font-mono">
-                <div className="rounded-xl bg-rose-500/10 p-2.5">
+                <div className="rounded-[5px] bg-rose-500/10 p-2.5">
                   <div className="text-[11px] text-rose-600 dark:text-rose-300">Critical</div>
                   <div className="text-[17px] font-extrabold text-rose-600 dark:text-rose-300">
                     {selected.vulns.critical}
                   </div>
                 </div>
-                <div className="rounded-xl bg-amber-500/10 p-2.5">
+                <div className="rounded-[5px] bg-amber-500/10 p-2.5">
                   <div className="text-[11px] text-amber-700 dark:text-amber-300">High</div>
                   <div className="text-[17px] font-extrabold text-amber-700 dark:text-amber-300">
                     {selected.vulns.high}
                   </div>
                 </div>
-                <div className="rounded-xl bg-sky-500/10 p-2.5">
+                <div className="rounded-[5px] bg-sky-500/10 p-2.5">
                   <div className="text-[11px] text-sky-700 dark:text-sky-300">Medium</div>
                   <div className="text-[17px] font-extrabold text-sky-700 dark:text-sky-300">
                     {selected.vulns.medium}
                   </div>
                 </div>
-                <div className="rounded-xl bg-[var(--bg-subtle)] p-2.5">
+                <div className="rounded-[5px] bg-[var(--bg-subtle)] p-2.5">
                   <div className="text-[11px] text-[var(--text-muted)]">Low</div>
                   <div className="text-[17px] font-extrabold text-[var(--text-primary)]">
                     {selected.vulns.low}

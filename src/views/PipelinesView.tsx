@@ -94,7 +94,7 @@ export function PipelinesView() {
           subtext="지난 14일 평균"
           icon={<Clock className="size-[18px]" />}
           sparkData={last14.map((d) => d.p50Min)}
-          sparkColor="#4F46E5"
+          sparkColor="#1E4B7A"
         />
         <MetricCard
           label="P95 상위 소요 시간"
@@ -131,7 +131,7 @@ export function PipelinesView() {
             <button
               type="button"
               onClick={() => triggerNewPipeline("frontend/web-console")}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-[13px] font-semibold text-white cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#1E4B7A] hover:bg-[#163A5F] px-3.5 py-2 text-[13px] font-semibold text-white cursor-pointer transition-colors"
             >
               <Play className="size-3.5 fill-current" />
               신규 실행
@@ -152,7 +152,7 @@ export function PipelinesView() {
                     fontSize: 12.5,
                   }}
                 />
-                <Bar dataKey="success" name="성공" stackId="a" fill="#4F46E5" radius={[0, 0, 4, 4]} />
+                <Bar dataKey="success" name="성공" stackId="a" fill="#1E4B7A" radius={[0, 0, 4, 4]} />
                 <Bar dataKey="failed" name="실패" stackId="a" fill="#E11D48" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -175,7 +175,7 @@ export function PipelinesView() {
                 </div>
                 <ProgressBar
                   pct={item.ratio * 2}
-                  colorClass={idx === 0 ? "bg-rose-500" : idx === 1 ? "bg-amber-500" : "bg-indigo-500"}
+                  colorClass={idx === 0 ? "bg-rose-500" : idx === 1 ? "bg-amber-500" : "bg-[#1e4b7a] dark:bg-[#5d95ce]"}
                 />
               </div>
             ))}
@@ -200,7 +200,7 @@ export function PipelinesView() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="프로젝트, 커밋, 작성자 검색..."
-                className="w-56 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-indigo-500"
+                className="w-56 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
             <SegmentedTabs
@@ -242,7 +242,7 @@ export function PipelinesView() {
                     </td>
                     <td className="py-3.5 px-3 min-w-[260px]">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[12px] font-bold text-indigo-600 dark:text-indigo-400">
+                        <span className="font-mono text-[12px] font-bold text-[var(--accent)]">
                           #{p.id}
                         </span>
                         <span className="font-mono text-[12.5px] font-semibold text-[var(--text-primary)]">
@@ -299,7 +299,7 @@ export function PipelinesView() {
                         <button
                           type="button"
                           onClick={() => retryPipeline(p.id)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[12px] font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#1e4b7a]/30 dark:border-[#5d95ce]/35 bg-[#1e4b7a]/10 px-2.5 py-1 text-[12px] font-semibold text-[#1e4b7a] dark:text-[#93c0ee] hover:bg-[#1e4b7a]/18 cursor-pointer"
                         >
                           <RotateCcw className="size-3" />
                           재실행
@@ -352,7 +352,7 @@ export function PipelinesView() {
                   <button
                     type="button"
                     onClick={() => retryPipeline(selectedPipeline.id)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] px-4 py-2 text-[13px] font-semibold text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#1E4B7A] hover:bg-[#163A5F] px-4 py-2 text-[13px] font-semibold text-white cursor-pointer"
                   >
                     <RotateCcw className="size-3.5" />
                     실패 잡 재실행
@@ -361,7 +361,7 @@ export function PipelinesView() {
                 <button
                   type="button"
                   onClick={() => setSelectedId(null)}
-                  className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-[13px] font-semibold text-[var(--text-secondary)] cursor-pointer"
+                  className="rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-[13px] font-semibold text-[var(--text-secondary)] cursor-pointer"
                 >
                   닫기
                 </button>
@@ -372,7 +372,7 @@ export function PipelinesView() {
       >
         {selectedPipeline && (
           <div className="space-y-6">
-            <div className="rounded-2xl bg-[var(--bg-subtle)]/60 p-4 border border-[var(--border-hairline)]">
+            <div className="rounded-[6px] bg-[var(--bg-subtle)]/60 p-4 border border-[var(--border-hairline)]">
               <div className="text-[14px] font-bold text-[var(--text-primary)]">{selectedPipeline.title}</div>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-[var(--text-muted)]">
                 <span>작성자: <strong className="text-[var(--text-primary)]">{selectedPipeline.author}</strong> ({selectedPipeline.authorDept})</span>
@@ -387,7 +387,7 @@ export function PipelinesView() {
                 {selectedPipeline.stages.map((st, idx) => (
                   <div
                     key={st.name}
-                    className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
+                    className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
                   >
                     <div className="flex items-center justify-between mb-2.5">
                       <div className="flex items-center gap-2">
@@ -404,7 +404,7 @@ export function PipelinesView() {
                       {st.jobs.map((job) => (
                         <div
                           key={job.name}
-                          className="flex items-center justify-between rounded-xl bg-[var(--bg-subtle)]/65 px-3 py-2 text-[12.5px]"
+                          className="flex items-center justify-between rounded-[5px] bg-[var(--bg-subtle)]/65 px-3 py-2 text-[12.5px]"
                         >
                           <span className="font-mono font-medium text-[var(--text-primary)] truncate">
                             {job.name}
@@ -443,7 +443,7 @@ export function PipelinesView() {
                 <Terminal className="size-4 text-[var(--text-muted)]" />
                 <h4 className="text-[13.5px] font-bold text-[var(--text-primary)]">잡 실행 콘솔 로그</h4>
               </div>
-              <div className="rounded-2xl bg-[#0B1020] p-4 font-mono text-[12px] leading-relaxed text-slate-200 overflow-x-auto border border-slate-800">
+              <div className="rounded-[6px] bg-[#0B1020] p-4 font-mono text-[12px] leading-relaxed text-slate-200 overflow-x-auto border border-slate-800">
                 {selectedPipeline.logSnippet.map((line, i) => (
                   <div
                     key={i}

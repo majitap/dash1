@@ -106,7 +106,7 @@ export function UsersAccessView() {
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span className="font-mono text-[12px] font-bold text-indigo-600 dark:text-indigo-400">
+                    <span className="font-mono text-[12px] font-bold text-[var(--accent)]">
                       {req.id}
                     </span>
                     <StatusBadge
@@ -140,7 +140,7 @@ export function UsersAccessView() {
                   </div>
                   <div className="text-[14.5px] font-bold text-[var(--text-primary)]">
                     {req.requester} ({req.department}) →{" "}
-                    <span className="font-mono text-indigo-600 dark:text-indigo-400">{req.targetGroup}</span>
+                    <span className="font-mono text-[var(--accent)]">{req.targetGroup}</span>
                     <span className="ml-2 text-[13px] font-semibold text-[var(--text-secondary)]">
                       [{req.currentRole} → {req.requestedRole}]
                     </span>
@@ -153,7 +153,7 @@ export function UsersAccessView() {
                     <button
                       type="button"
                       onClick={() => handleAccessRequest(req.id, "approve")}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 text-[13px] font-semibold text-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#14161a] dark:bg-[#eceef2] hover:opacity-90 px-3.5 py-2 text-[13px] font-semibold text-white dark:text-[#14161a] cursor-pointer"
                     >
                       <Check className="size-3.5" />
                       {req.requiresTwoPerson && req.approvalsCount === 0 ? "1차 승인" : "최종 승인"}
@@ -161,7 +161,7 @@ export function UsersAccessView() {
                     <button
                       type="button"
                       onClick={() => handleAccessRequest(req.id, "reject")}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 px-3.5 py-2 text-[13px] font-semibold text-rose-700 dark:text-rose-300 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[5px] border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 px-3.5 py-2 text-[13px] font-semibold text-rose-700 dark:text-rose-300 cursor-pointer"
                     >
                       <X className="size-3.5" />
                       반려
@@ -220,7 +220,7 @@ export function UsersAccessView() {
                     </td>
                     <td className="py-3.5 px-3">
                       <div className="text-[var(--text-primary)] font-medium">{u.department}</div>
-                      <div className="font-mono text-[12px] text-indigo-600 dark:text-indigo-400">{u.role}</div>
+                      <div className="font-mono text-[12px] text-[var(--accent)]">{u.role}</div>
                     </td>
                     <td className="py-3.5 px-3">
                       <StatusBadge

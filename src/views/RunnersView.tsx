@@ -22,7 +22,7 @@ import {
 } from "../components/ui/Primitives"
 
 const EXECUTOR_COLORS: Record<ExecutorType, string> = {
-  kubernetes: "#4F46E5",
+  kubernetes: "#1E4B7A",
   "docker+machine": "#0EA5E9",
   "macos-vm": "#10B981",
   shell: "#F59E0B",
@@ -167,7 +167,7 @@ export function RunnersView() {
             {runners.slice(0, 6).map((r) => (
               <div
                 key={r.id}
-                className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 p-3.5"
+                className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 p-3.5"
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="font-mono text-[12.5px] font-bold text-[var(--text-primary)] truncate">
@@ -181,7 +181,7 @@ export function RunnersView() {
                       <span className="text-[var(--text-muted)]">CPU</span>
                       <span className="font-mono font-semibold text-[var(--text-primary)]">{r.cpuPct}%</span>
                     </div>
-                    <ProgressBar pct={r.cpuPct} colorClass={r.cpuPct > 80 ? "bg-rose-500" : "bg-indigo-500"} heightClass="h-1.5" />
+                    <ProgressBar pct={r.cpuPct} colorClass={r.cpuPct > 80 ? "bg-rose-500" : "bg-[#1e4b7a] dark:bg-[#5d95ce]"} heightClass="h-1.5" />
                   </div>
                   <div>
                     <div className="flex justify-between mb-1">
@@ -213,7 +213,7 @@ export function RunnersView() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="러너명, 리전, 태그 검색..."
-                className="w-52 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-indigo-500"
+                className="w-52 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 pl-8 pr-3 py-1.5 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
             <SegmentedTabs
@@ -290,7 +290,7 @@ export function RunnersView() {
                     </div>
                     <ProgressBar
                       pct={Math.round((r.activeJobs / r.maxJobs) * 100)}
-                      colorClass={r.cpuPct > 80 ? "bg-rose-500" : "bg-indigo-500"}
+                      colorClass={r.cpuPct > 80 ? "bg-rose-500" : "bg-[#1e4b7a] dark:bg-[#5d95ce]"}
                       heightClass="h-1.5"
                     />
                   </td>
@@ -321,7 +321,7 @@ export function RunnersView() {
                       <button
                         type="button"
                         onClick={() => restartRunner(r.id)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-[12px] font-semibold text-[var(--text-secondary)] hover:text-indigo-600 hover:border-indigo-500/30 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-[12px] font-semibold text-[var(--text-secondary)] hover:text-[var(--accent)] hover:border-[var(--border-strong)] cursor-pointer"
                         title="러너 재시작"
                       >
                         <RefreshCw className="size-3" />

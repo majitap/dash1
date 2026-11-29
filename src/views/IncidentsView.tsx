@@ -187,7 +187,7 @@ export function IncidentsView() {
             </div>
           </div>
 
-          <div className="mt-4 rounded-2xl bg-[var(--bg-subtle)]/60 p-3.5 border border-[var(--border-hairline)] flex items-center justify-between gap-3">
+          <div className="mt-4 rounded-[6px] bg-[var(--bg-subtle)]/60 p-3.5 border border-[var(--border-hairline)] flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <AvatarDot name="강태훈" color="#14B8A6" />
               <div>
@@ -265,7 +265,7 @@ export function IncidentsView() {
                     <button
                       type="button"
                       onClick={() => updateIncidentStatus(inc.id, "resolved")}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-[12.5px] font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[5px] border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-[12.5px] font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
                     >
                       <CheckCircle2 className="size-3.5" />
                       해결 처리
@@ -303,9 +303,9 @@ export function IncidentsView() {
                     type="button"
                     onClick={() => updateIncidentStatus(selected.id, st)}
                     className={cn(
-                      "rounded-xl px-3 py-1.5 text-[12.5px] font-semibold transition-colors cursor-pointer",
+                      "rounded-[5px] px-3 py-1.5 text-[12.5px] font-semibold transition-colors cursor-pointer",
                       selected.status === st
-                        ? "bg-indigo-600 text-white"
+                        ? "bg-[#1e4b7a] text-white"
                         : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
                     )}
                   >
@@ -316,7 +316,7 @@ export function IncidentsView() {
               <button
                 type="button"
                 onClick={() => setSelectedId(null)}
-                className="rounded-xl border border-[var(--border-hairline)] px-3.5 py-1.5 text-[12.5px] font-semibold text-[var(--text-secondary)] cursor-pointer"
+                className="rounded-[5px] border border-[var(--border-hairline)] px-3.5 py-1.5 text-[12.5px] font-semibold text-[var(--text-secondary)] cursor-pointer"
               >
                 닫기
               </button>
@@ -338,7 +338,7 @@ export function IncidentsView() {
               <div className="relative pl-5 space-y-4 before:absolute before:left-[6px] before:top-2 before:bottom-2 before:w-[2px] before:bg-[var(--border-hairline)]">
                 {selected.timeline.map((entry, idx) => (
                   <div key={idx} className="relative">
-                    <span className="absolute -left-[20px] top-1.5 size-3 rounded-full bg-indigo-500 ring-4 ring-[var(--bg-surface)]" />
+                    <span className="absolute -left-[20px] top-1.5 size-3 rounded-full bg-[#1e4b7a] dark:bg-[#5d95ce] ring-4 ring-[var(--bg-surface)]" />
                     <div className="flex items-center gap-2 text-[12px] text-[var(--text-muted)]">
                       <span className="font-mono font-bold text-[var(--text-primary)]">{entry.time}</span>
                       <span>·</span>
@@ -363,11 +363,11 @@ export function IncidentsView() {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="대응 현황 코멘트 기록..."
-                className="flex-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 px-3.5 py-2 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-indigo-500"
+                className="flex-1 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 px-3.5 py-2 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 text-[13px] font-semibold text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#14161a] dark:bg-[#eceef2] hover:opacity-90 px-3.5 py-2 text-[13px] font-semibold text-white dark:text-[#14161a] cursor-pointer"
               >
                 <Send className="size-3.5" />
                 기록

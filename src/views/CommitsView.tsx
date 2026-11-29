@@ -122,10 +122,10 @@ export function CommitsView() {
                   </div>
                   <div
                     className={cn(
-                      "mt-3 w-full rounded-t-2xl p-3 flex flex-col items-center justify-between border border-b-0",
+                      "mt-3 w-full rounded-t-[6px] p-3 flex flex-col items-center justify-between border border-b-0",
                       heightClass,
                       rank === 1
-                        ? "bg-gradient-to-b from-indigo-500/18 to-indigo-500/5 border-indigo-500/25"
+                        ? "bg-[#1e4b7a]/10 border-[#1e4b7a]/25 dark:bg-[#5d95ce]/14 dark:border-[#5d95ce]/25"
                         : "bg-[var(--bg-subtle)]/75 border-[var(--border-hairline)]"
                     )}
                   >
@@ -133,7 +133,7 @@ export function CommitsView() {
                       className={cn(
                         "rounded-full px-2 py-0.5 font-mono text-[11px] font-bold",
                         rank === 1
-                          ? "bg-indigo-600 text-white"
+                          ? "bg-[#1e4b7a] text-white"
                           : "bg-[var(--bg-surface)] text-[var(--text-secondary)]"
                       )}
                     >
@@ -168,7 +168,7 @@ export function CommitsView() {
               return (
                 <div
                   key={c.id}
-                  className="flex items-center gap-3.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/30 px-3.5 py-2.5"
+                  className="flex items-center gap-3.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/30 px-3.5 py-2.5"
                 >
                   <span className="w-5 text-center font-mono text-[12.5px] font-bold text-[var(--text-muted)]">
                     {rank}
@@ -197,7 +197,7 @@ export function CommitsView() {
                       </div>
                     </div>
                     <div className="mt-1.5">
-                      <ProgressBar pct={pct} colorClass="bg-indigo-500/80" heightClass="h-1.5" />
+                      <ProgressBar pct={pct} colorClass="bg-[#1e4b7a] dark:bg-[#5d95ce]" heightClass="h-1.5" />
                     </div>
                   </div>
                 </div>
@@ -240,10 +240,10 @@ export function CommitsView() {
                       className={cn(
                         "h-6 rounded-md transition-transform hover:scale-110",
                         intensity === 0 && "bg-slate-200/70 dark:bg-slate-800/80",
-                        intensity === 1 && "bg-indigo-200 dark:bg-indigo-950",
-                        intensity === 2 && "bg-indigo-400/75 dark:bg-indigo-800",
-                        intensity === 3 && "bg-indigo-500 dark:bg-indigo-600",
-                        intensity === 4 && "bg-indigo-700 dark:bg-indigo-400"
+                        intensity === 1 && "bg-[#bdd3e7] dark:bg-[#1e354d]",
+                        intensity === 2 && "bg-[#7ba7d0] dark:bg-[#2a547d]",
+                        intensity === 3 && "bg-[#1e4b7a] dark:bg-[#5d95ce] dark:bg-[#1e4b7a]",
+                        intensity === 4 && "bg-[#1a436e] dark:bg-[#77afe6]"
                       )}
                     />
                   )
@@ -268,7 +268,7 @@ export function CommitsView() {
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[12px] font-bold text-indigo-600 dark:text-indigo-400">
+                  <span className="font-mono text-[12px] font-bold text-[var(--accent)]">
                     {cm.sha}
                   </span>
                   <span className="font-mono text-[12.5px] font-semibold text-[var(--text-primary)]">

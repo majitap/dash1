@@ -664,7 +664,7 @@ export const MTTR_MONTHLY = [
 ]
 
 export const CONTRIBUTORS: ContributorStat[] = [
-  { id: 1, name: "박서연", handle: "@seoyeon.park", department: "프론트엔드팀", role: "Staff Engineer", avatarColor: "#4F46E5", commitsWeek: 46, commits4w: 164, commits12w: 448, streakDays: 24, reviewsWeek: 18, linesAdded: 4820, linesRemoved: 2140, primaryProject: "frontend/web-console" },
+  { id: 1, name: "박서연", handle: "@seoyeon.park", department: "프론트엔드팀", role: "Staff Engineer", avatarColor: "#1E4B7A", commitsWeek: 46, commits4w: 164, commits12w: 448, streakDays: 24, reviewsWeek: 18, linesAdded: 4820, linesRemoved: 2140, primaryProject: "frontend/web-console" },
   { id: 2, name: "이준호", handle: "@junho.lee", department: "플랫폼팀", role: "Principal SRE", avatarColor: "#0EA5E9", commitsWeek: 41, commits4w: 152, commits12w: 412, streakDays: 19, reviewsWeek: 24, linesAdded: 3690, linesRemoved: 1840, primaryProject: "platform/gateway-api" },
   { id: 3, name: "김도현", handle: "@dohyun.kim", department: "결제플랫폼팀", role: "Senior Backend", avatarColor: "#10B981", commitsWeek: 37, commits4w: 138, commits12w: 386, streakDays: 15, reviewsWeek: 14, linesAdded: 4120, linesRemoved: 1510, primaryProject: "backend/payment-service" },
   { id: 4, name: "최민지", handle: "@minji.choi", department: "커머스백엔드팀", role: "Tech Lead", avatarColor: "#F59E0B", commitsWeek: 32, commits4w: 121, commits12w: 344, streakDays: 11, reviewsWeek: 21, linesAdded: 2980, linesRemoved: 1290, primaryProject: "backend/order-service" },
@@ -673,7 +673,7 @@ export const CONTRIBUTORS: ContributorStat[] = [
   { id: 7, name: "강태훈", handle: "@taehoon.kang", department: "SRE팀", role: "Infra Architect", avatarColor: "#14B8A6", commitsWeek: 24, commits4w: 96, commits12w: 274, streakDays: 12, reviewsWeek: 19, linesAdded: 1940, linesRemoved: 1120, primaryProject: "platform/infra-terraform" },
   { id: 8, name: "윤재혁", handle: "@jaehyuk.yoon", department: "검색플랫폼팀", role: "Rust Engineer", avatarColor: "#F97316", commitsWeek: 21, commits4w: 88, commits12w: 256, streakDays: 7, reviewsWeek: 11, linesAdded: 2780, linesRemoved: 1450, primaryProject: "backend/search-indexer" },
   { id: 9, name: "오현우", handle: "@hyunwoo.oh", department: "보안엔지니어링팀", role: "Security Lead", avatarColor: "#E11D48", commitsWeek: 19, commits4w: 79, commits12w: 229, streakDays: 8, reviewsWeek: 15, linesAdded: 1620, linesRemoved: 890, primaryProject: "platform/auth-service" },
-  { id: 10, name: "송하은", handle: "@haeun.song", department: "프론트엔드팀", role: "Design Systems", avatarColor: "#6366F1", commitsWeek: 17, commits4w: 74, commits12w: 210, streakDays: 10, reviewsWeek: 13, linesAdded: 2410, linesRemoved: 1760, primaryProject: "frontend/design-system" },
+  { id: 10, name: "송하은", handle: "@haeun.song", department: "프론트엔드팀", role: "Design Systems", avatarColor: "#2B5C8F", commitsWeek: 17, commits4w: 74, commits12w: 210, streakDays: 10, reviewsWeek: 13, linesAdded: 2410, linesRemoved: 1760, primaryProject: "frontend/design-system" },
 ]
 
 export const RECENT_COMMITS: CommitEntry[] = [
@@ -1109,7 +1109,7 @@ export const INITIAL_CLUSTER_RESOURCES: ClusterResourceState = {
 
 export const ENGINEER_IMPACT_PROFILES: EngineerImpactProfile[] = [
   {
-    id: 1, name: "박서연", handle: "@seoyeon.park", department: "프론트엔드팀", role: "Staff Engineer", avatarColor: "#4F46E5",
+    id: 1, name: "박서연", handle: "@seoyeon.park", department: "프론트엔드팀", role: "Staff Engineer", avatarColor: "#1E4B7A",
     quadrant: "ace", productionImpactScore: 94, reviewCollabScore: 91, prodDeploys30d: 28, mergedMRs30d: 34,
     reviewsGiven30d: 46, avgReviewResponseHr: 2.1, codeSurvivalPct: 96.4, tinyCommitRatioPct: 6, rubberStampPct: 4,
     afterHoursPct: 14, netLinesDelta: 1240, statusNote: "핵심 에이스", primaryService: "frontend/web-console",
@@ -1163,7 +1163,7 @@ export const ENGINEER_IMPACT_PROFILES: EngineerImpactProfile[] = [
     afterHoursPct: 11, netLinesDelta: 890, statusNote: "모바일 릴리즈 리드", primaryService: "mobile/ios-app",
   },
   {
-    id: 10, name: "송하은", handle: "@haeun.song", department: "프론트엔드팀", role: "Design Systems", avatarColor: "#6366F1",
+    id: 10, name: "송하은", handle: "@haeun.song", department: "프론트엔드팀", role: "Design Systems", avatarColor: "#2B5C8F",
     quadrant: "ace", productionImpactScore: 74, reviewCollabScore: 72, prodDeploys30d: 18, mergedMRs30d: 22,
     reviewsGiven30d: 29, avgReviewResponseHr: 4.1, codeSurvivalPct: 95.8, tinyCommitRatioPct: 7, rubberStampPct: 4,
     afterHoursPct: 8, netLinesDelta: -2160, statusNote: "코드 다이어트 1위 (-2,160줄)", primaryService: "frontend/design-system",
