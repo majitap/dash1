@@ -2,9 +2,12 @@ import type {
   AccessRequest,
   ActivityItem,
   AuditEvent,
+  BusFactorRisk,
+  ClusterResourceState,
   CommitEntry,
   ContributorStat,
   DailyPipelineStat,
+  EngineerImpactProfile,
   IncidentItem,
   MergeRequestItem,
   PipelineRun,
@@ -12,6 +15,7 @@ import type {
   RunnerNode,
   ServiceUptimeItem,
   StorageCleanupCandidate,
+  TeamProductionMetric,
   UpgradeStep,
   UserAccount,
   VulnerabilityItem,
@@ -1082,4 +1086,184 @@ export const INITIAL_ACTIVITIES: ActivityItem[] = [
   { id: "act-4", type: "mr", actor: "박서연", title: "MR !1479 디자인 시스템 가상 스크롤 승인", target: "frontend/design-system", minutesAgo: 29, status: "info" },
   { id: "act-5", type: "security", actor: "오현우", title: "CVE-2026-4120 정책 게이트 차단", target: "data/feature-store", minutesAgo: 52, status: "critical" },
   { id: "act-6", type: "access", actor: "김지원", title: "임시 Maintainer 권한 14일 연장 승인", target: "mobile/ios-app", minutesAgo: 74, status: "good" },
+]
+
+export const INITIAL_CLUSTER_RESOURCES: ClusterResourceState = {
+  cpuPct: 64,
+  memPct: 71,
+  diskPct: 61,
+  nvmeIopsPct: 84,
+  pgPoolPct: 58,
+  redisMemPct: 49,
+  networkMbps: 1420,
+  queueDepth: 4,
+  nodes: [
+    { name: "gitlab-web-01..03", role: "Web · API · Sidekiq", status: "healthy", cpuPct: 52, memPct: 64, diskPct: 41 },
+    { name: "gitaly-01 / 03", role: "Git RPC Storage (Primary)", status: "healthy", cpuPct: 61, memPct: 68, diskPct: 62 },
+    { name: "gitaly-02", role: "Git RPC Storage (S1 영향)", status: "critical", cpuPct: 89, memPct: 86, diskPct: 74 },
+    { name: "pg-patroni-primary", role: "PostgreSQL 16.4 HA", status: "healthy", cpuPct: 48, memPct: 73, diskPct: 58 },
+    { name: "redis-sentinel-cluster", role: "Cache & Job Queue", status: "healthy", cpuPct: 34, memPct: 49, diskPct: 28 },
+    { name: "registry-meta-01..02", role: "Container Registry", status: "degraded", cpuPct: 67, memPct: 76, diskPct: 66 },
+  ],
+}
+
+export const ENGINEER_IMPACT_PROFILES: EngineerImpactProfile[] = [
+  {
+    id: 1, name: "박서연", handle: "@seoyeon.park", department: "프론트엔드팀", role: "Staff Engineer", avatarColor: "#4F46E5",
+    quadrant: "ace", productionImpactScore: 94, reviewCollabScore: 91, prodDeploys30d: 28, mergedMRs30d: 34,
+    reviewsGiven30d: 46, avgReviewResponseHr: 2.1, codeSurvivalPct: 96.4, tinyCommitRatioPct: 6, rubberStampPct: 4,
+    afterHoursPct: 14, netLinesDelta: 1240, statusNote: "핵심 에이스", primaryService: "frontend/web-console",
+  },
+  {
+    id: 2, name: "이준호", handle: "@junho.lee", department: "플랫폼팀", role: "Principal SRE", avatarColor: "#0EA5E9",
+    quadrant: "ace", productionImpactScore: 88, reviewCollabScore: 95, prodDeploys30d: 24, mergedMRs30d: 29,
+    reviewsGiven30d: 58, avgReviewResponseHr: 1.8, codeSurvivalPct: 97.2, tinyCommitRatioPct: 5, rubberStampPct: 2,
+    afterHoursPct: 22, netLinesDelta: -840, statusNote: "핵심 에이스 · 리뷰 1위", primaryService: "platform/gateway-api",
+  },
+  {
+    id: 3, name: "김도현", handle: "@dohyun.kim", department: "결제플랫폼팀", role: "Senior Backend", avatarColor: "#10B981",
+    quadrant: "ace", productionImpactScore: 91, reviewCollabScore: 76, prodDeploys30d: 22, mergedMRs30d: 31,
+    reviewsGiven30d: 32, avgReviewResponseHr: 4.3, codeSurvivalPct: 93.8, tinyCommitRatioPct: 9, rubberStampPct: 7,
+    afterHoursPct: 29, netLinesDelta: 2480, statusNote: "번아웃 주의 (야근 29%)", primaryService: "backend/payment-service",
+  },
+  {
+    id: 4, name: "최민지", handle: "@minji.choi", department: "커머스백엔드팀", role: "Tech Lead", avatarColor: "#F59E0B",
+    quadrant: "hero", productionImpactScore: 66, reviewCollabScore: 93, prodDeploys30d: 14, mergedMRs30d: 19,
+    reviewsGiven30d: 52, avgReviewResponseHr: 2.9, codeSurvivalPct: 95.1, tinyCommitRatioPct: 7, rubberStampPct: 3,
+    afterHoursPct: 12, netLinesDelta: -420, statusNote: "언성 히어로 (멘토·리뷰)", primaryService: "backend/order-service",
+  },
+  {
+    id: 5, name: "강태훈", handle: "@taehoon.kang", department: "SRE팀", role: "Infra Architect", avatarColor: "#14B8A6",
+    quadrant: "hero", productionImpactScore: 62, reviewCollabScore: 86, prodDeploys30d: 16, mergedMRs30d: 18,
+    reviewsGiven30d: 44, avgReviewResponseHr: 2.4, codeSurvivalPct: 98.1, tinyCommitRatioPct: 4, rubberStampPct: 3,
+    afterHoursPct: 31, netLinesDelta: -1120, statusNote: "심야 온콜 · 레거시 정리", primaryService: "platform/infra-terraform",
+  },
+  {
+    id: 6, name: "오현우", handle: "@hyunwoo.oh", department: "보안엔지니어링팀", role: "Security Lead", avatarColor: "#E11D48",
+    quadrant: "hero", productionImpactScore: 54, reviewCollabScore: 84, prodDeploys30d: 11, mergedMRs30d: 14,
+    reviewsGiven30d: 41, avgReviewResponseHr: 3.5, codeSurvivalPct: 97.6, tinyCommitRatioPct: 5, rubberStampPct: 1,
+    afterHoursPct: 9, netLinesDelta: 310, statusNote: "보안 게이트 수호자", primaryService: "platform/auth-service",
+  },
+  {
+    id: 7, name: "정우성", handle: "@woosung.jung", department: "데이터엔지니어링팀", role: "ML Engineer", avatarColor: "#8B5CF6",
+    quadrant: "solo", productionImpactScore: 84, reviewCollabScore: 38, prodDeploys30d: 19, mergedMRs30d: 26,
+    reviewsGiven30d: 11, avgReviewResponseHr: 14.2, codeSurvivalPct: 86.5, tinyCommitRatioPct: 18, rubberStampPct: 12,
+    afterHoursPct: 19, netLinesDelta: 4120, statusNote: "솔로 빌더 (리뷰 참여 확대 권장)", primaryService: "data/feature-store",
+  },
+  {
+    id: 8, name: "윤재혁", handle: "@jaehyuk.yoon", department: "검색플랫폼팀", role: "Rust Engineer", avatarColor: "#F97316",
+    quadrant: "solo", productionImpactScore: 79, reviewCollabScore: 44, prodDeploys30d: 15, mergedMRs30d: 21,
+    reviewsGiven30d: 14, avgReviewResponseHr: 11.6, codeSurvivalPct: 91.2, tinyCommitRatioPct: 11, rubberStampPct: 8,
+    afterHoursPct: 16, netLinesDelta: 1590, statusNote: "단독 코어 개발 집중", primaryService: "backend/search-indexer",
+  },
+  {
+    id: 9, name: "한지윤", handle: "@jiyun.han", department: "모바일팀", role: "iOS Lead", avatarColor: "#EC4899",
+    quadrant: "ace", productionImpactScore: 81, reviewCollabScore: 78, prodDeploys30d: 14, mergedMRs30d: 24,
+    reviewsGiven30d: 35, avgReviewResponseHr: 3.9, codeSurvivalPct: 94.5, tinyCommitRatioPct: 8, rubberStampPct: 5,
+    afterHoursPct: 11, netLinesDelta: 890, statusNote: "모바일 릴리즈 리드", primaryService: "mobile/ios-app",
+  },
+  {
+    id: 10, name: "송하은", handle: "@haeun.song", department: "프론트엔드팀", role: "Design Systems", avatarColor: "#6366F1",
+    quadrant: "ace", productionImpactScore: 74, reviewCollabScore: 72, prodDeploys30d: 18, mergedMRs30d: 22,
+    reviewsGiven30d: 29, avgReviewResponseHr: 4.1, codeSurvivalPct: 95.8, tinyCommitRatioPct: 7, rubberStampPct: 4,
+    afterHoursPct: 8, netLinesDelta: -2160, statusNote: "코드 다이어트 1위 (-2,160줄)", primaryService: "frontend/design-system",
+  },
+  {
+    id: 11, name: "배성민", handle: "@sungmin.bae", department: "데이터엔지니어링팀", role: "Developer", avatarColor: "#64748B",
+    quadrant: "quiet", productionImpactScore: 22, reviewCollabScore: 19, prodDeploys30d: 1, mergedMRs30d: 3,
+    reviewsGiven30d: 2, avgReviewResponseHr: 26.4, codeSurvivalPct: 82.0, tinyCommitRatioPct: 42, rubberStampPct: 35,
+    afterHoursPct: 2, netLinesDelta: 140, statusNote: "신규 온보딩 · 확인 필요", primaryService: "data/etl-pipelines",
+  },
+  {
+    id: 12, name: "임현석", handle: "@hyunseok.lim", department: "커머스백엔드팀", role: "Developer", avatarColor: "#94A3B8",
+    quadrant: "quiet", productionImpactScore: 14, reviewCollabScore: 16, prodDeploys30d: 0, mergedMRs30d: 1,
+    reviewsGiven30d: 3, avgReviewResponseHr: 38.5, codeSurvivalPct: 79.0, tinyCommitRatioPct: 54, rubberStampPct: 62,
+    afterHoursPct: 0, netLinesDelta: 48, statusNote: "최근 14일 머지 0건 (인수인계·퇴사 예정)", primaryService: "backend/order-service",
+  },
+  {
+    id: 13, name: "장민호", handle: "@minho.jang", department: "검색플랫폼팀", role: "Developer", avatarColor: "#78716C",
+    quadrant: "quiet", productionImpactScore: 28, reviewCollabScore: 24, prodDeploys30d: 2, mergedMRs30d: 4,
+    reviewsGiven30d: 5, avgReviewResponseHr: 29.0, codeSurvivalPct: 81.4, tinyCommitRatioPct: 48, rubberStampPct: 55,
+    afterHoursPct: 3, netLinesDelta: 220, statusNote: "허수 커밋·도장찍기 비율 높음", primaryService: "backend/search-indexer",
+  },
+]
+
+export const TEAM_PRODUCTION_METRICS: TeamProductionMetric[] = [
+  {
+    team: "플랫폼 · SRE팀", members: 11, prodImpactScore: 93, weeklyDeploys: 31, changeFailurePct: 2.1,
+    codeSurvivalPct: 97.4, avgLeadTimeHr: 9.2, mix: { feat: 36, fix: 18, refactor: 16, infra: 30 },
+  },
+  {
+    team: "프론트엔드팀", members: 12, prodImpactScore: 90, weeklyDeploys: 28, changeFailurePct: 3.4,
+    codeSurvivalPct: 95.9, avgLeadTimeHr: 11.4, mix: { feat: 58, fix: 19, refactor: 18, infra: 5 },
+  },
+  {
+    team: "결제플랫폼팀", members: 9, prodImpactScore: 86, weeklyDeploys: 19, changeFailurePct: 4.8,
+    codeSurvivalPct: 93.6, avgLeadTimeHr: 14.8, mix: { feat: 48, fix: 29, refactor: 15, infra: 8 },
+  },
+  {
+    team: "커머스백엔드팀", members: 14, prodImpactScore: 81, weeklyDeploys: 22, changeFailurePct: 5.2,
+    codeSurvivalPct: 92.1, avgLeadTimeHr: 16.5, mix: { feat: 44, fix: 34, refactor: 14, infra: 8 },
+  },
+  {
+    team: "데이터 · ML팀", members: 10, prodImpactScore: 76, weeklyDeploys: 14, changeFailurePct: 7.4,
+    codeSurvivalPct: 88.3, avgLeadTimeHr: 21.2, mix: { feat: 52, fix: 24, refactor: 10, infra: 14 },
+  },
+  {
+    team: "모바일팀", members: 10, prodImpactScore: 79, weeklyDeploys: 8, changeFailurePct: 3.9,
+    codeSurvivalPct: 94.7, avgLeadTimeHr: 18.0, mix: { feat: 54, fix: 26, refactor: 16, infra: 4 },
+  },
+]
+
+export const BUS_FACTOR_RISKS: BusFactorRisk[] = [
+  {
+    projectPath: "data/feature-store", ownerName: "정우성", ownerDept: "데이터엔지니어링팀",
+    ownershipPct: 86, activeContributors: 2, riskLevel: "high",
+    note: "최근 6개월 핵심 피처 서빙 커밋의 86%가 1인 집중 — 교차 리뷰 및 페어링 권장",
+  },
+  {
+    projectPath: "backend/search-indexer", ownerName: "윤재혁", ownerDept: "검색플랫폼팀",
+    ownershipPct: 81, activeContributors: 2, riskLevel: "high",
+    note: "Rust 형태소 파서 코어 유지보수 인원 1명 — 부재 시 긴급 핫픽스 지연 위험",
+  },
+  {
+    projectPath: "mobile/ios-app", ownerName: "한지윤", ownerDept: "모바일팀",
+    ownershipPct: 68, activeContributors: 3, riskLevel: "medium",
+    note: "릴리즈 자동화·서명 파이프라인 권한이 리드 1인에게 편중",
+  },
+]
+
+export const WEEKLY_AWARDS = [
+  {
+    badge: "프로덕션 MVP",
+    winner: "박서연",
+    dept: "프론트엔드팀",
+    metric: "임팩트 94점 · 코드 생존율 96.4%",
+    desc: "이번 달 프로덕션 배포 28건 무롤백 달성",
+    tone: "accent" as const,
+  },
+  {
+    badge: "리뷰 소방수",
+    winner: "이준호",
+    dept: "플랫폼팀",
+    metric: "리뷰 58건 · 평균 응답 1.8시간",
+    desc: "전사 MR 병목을 가장 빠르게 해소한 핵심 리뷰어",
+    tone: "info" as const,
+  },
+  {
+    badge: "코드 청소부",
+    winner: "송하은",
+    dept: "프론트엔드팀",
+    metric: "순 삭제 -2,160줄",
+    desc: "레거시 스타일과 중복 컴포넌트를 대거 제거해 번들 경량화",
+    tone: "success" as const,
+  },
+  {
+    badge: "심야의 수호자",
+    winner: "강태훈",
+    dept: "SRE팀",
+    metric: "S1 트래픽 분산 · MTTR 26분",
+    desc: "야간 Gitaly 장애 초동 대응 및 무중단 우회 조치 완료",
+    tone: "warning" as const,
+  },
 ]

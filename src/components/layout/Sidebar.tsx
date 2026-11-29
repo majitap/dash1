@@ -5,6 +5,7 @@ import {
   GitCommitHorizontal,
   GitPullRequest,
   LayoutDashboard,
+  Radar,
   Server,
   ShieldCheck,
   Siren,
@@ -31,6 +32,7 @@ export const NAV_ITEMS: NavEntry[] = [
   { id: "runners", label: "러너 클러스터", subtitle: "실행기 용량, CPU/메모리 부하 및 원격 제어", icon: Server, group: "모니터링" },
   { id: "incidents", label: "인시던트 · SLA", subtitle: "실시간 장애 대응, 온콜 및 90일 가용성", icon: Siren, group: "모니터링" },
 
+  { id: "impact", label: "생산성 · 기여 레이더", subtitle: "팀·개인 프로덕션 기여, 4사분면 및 허수·저활동 분석", icon: Radar, group: "엔지니어링" },
   { id: "commits", label: "커밋 · 기여", subtitle: "기여자 리더보드, 스트릭 및 시간대 패턴", icon: GitCommitHorizontal, group: "엔지니어링" },
   { id: "merge-requests", label: "머지 리퀘스트", subtitle: "코드 리뷰 대기열, 리드타임 및 리뷰어 부하", icon: GitPullRequest, group: "엔지니어링" },
   { id: "projects", label: "프로젝트", subtitle: "전사 저장소 카탈로그, 언어 구성 및 건강도", icon: FolderGit2, group: "엔지니어링" },

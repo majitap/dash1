@@ -5,6 +5,7 @@ import { ToastStack } from "./components/layout/ToastStack"
 import { TopHeader } from "./components/layout/TopHeader"
 import { DashProvider, useDash } from "./store/DashContext"
 import { CommitsView } from "./views/CommitsView"
+import { ImpactRadarView } from "./views/ImpactRadarView"
 import { IncidentsView } from "./views/IncidentsView"
 import { MergeRequestsView } from "./views/MergeRequestsView"
 import { OverviewView } from "./views/OverviewView"
@@ -29,6 +30,8 @@ function Shell() {
         return <RunnersView />
       case "incidents":
         return <IncidentsView />
+      case "impact":
+        return <ImpactRadarView />
       case "commits":
         return <CommitsView />
       case "merge-requests":

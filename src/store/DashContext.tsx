@@ -4,6 +4,7 @@ import {
   INITIAL_ACTIVITIES,
   INITIAL_AUDIT_EVENTS,
   INITIAL_CLEANUP_CANDIDATES,
+  INITIAL_CLUSTER_RESOURCES,
   INITIAL_INCIDENTS,
   INITIAL_MRS,
   INITIAL_PIPELINES,
@@ -17,6 +18,7 @@ import type {
   AccessRequest,
   ActivityItem,
   AuditEvent,
+  ClusterResourceState,
   IncidentItem,
   IncidentStatus,
   MergeRequestItem,
@@ -44,6 +46,7 @@ interface DashContextValue {
 
   pipelines: PipelineRun[]
   runners: RunnerNode[]
+  clusterResources: ClusterResourceState
   incidents: IncidentItem[]
   mrs: MergeRequestItem[]
   projects: ProjectItem[]
@@ -86,6 +89,7 @@ const VALID_PAGES: PageId[] = [
   "pipelines",
   "runners",
   "incidents",
+  "impact",
   "commits",
   "merge-requests",
   "projects",
@@ -112,6 +116,7 @@ export function DashProvider({ children }: { children: React.ReactNode }) {
 
   const [pipelines, setPipelines] = useState<PipelineRun[]>(INITIAL_PIPELINES)
   const [runners, setRunners] = useState<RunnerNode[]>(INITIAL_RUNNERS)
+  const [clusterResources, setClusterResources] = useState<ClusterResourceState>(INITIAL_CLUSTER_RESOURCES)
   const [incidents, setIncidents] = useState<IncidentItem[]>(INITIAL_INCIDENTS)
   const [mrs, setMrs] = useState<MergeRequestItem[]>(INITIAL_MRS)
   const [projects] = useState<ProjectItem[]>(INITIAL_PROJECTS)
@@ -179,6 +184,20 @@ export function DashProvider({ children }: { children: React.ReactNode }) {
           }
         })
       )
+      setClusterResources((prev) => ({
+        ...prev,
+        cpuPct: Math.min(92, Math.max(38, prev.cpuPct + Math.round((Math.random() - 0.5) * 4))),
+        memPct: Math.min(92, Math.max(48, prev.memPct + Math.round((Math.random() - 0.5) * 3))),
+        nvmeIopsPct: Math.min(96, Math.max(42, prev.nvmeIopsPct + Math.round((Math.random() - 0.5) * 5))),
+        pgPoolPct: Math.min(88, Math.max(34, prev.pgPoolPct + Math.round((Math.random() - 0.5) * 4))),
+        networkMbps: Math.max(680, prev.networkMbps + Math.round((Math.random() - 0.5) * 140)),
+        queueDepth: Math.max(0, Math.min(12, prev.queueDepth + Math.round((Math.random() - 0.48) * 2))),
+        nodes: prev.nodes.map((n) => ({
+          ...n,
+          cpuPct: Math.min(96, Math.max(24, n.cpuPct + Math.round((Math.random() - 0.5) * 4))),
+          memPct: Math.min(94, Math.max(32, n.memPct + Math.round((Math.random() - 0.5) * 3))),
+        })),
+      }))
     }, 4500)
     return () => window.clearInterval(timer)
   }, [liveMode])
@@ -429,6 +448,22 @@ export function DashProvider({ children }: { children: React.ReactNode }) {
             : inc
         )
       )
+      if (id === "INC-2026-114" && (status === "mitigated" || status === "resolved")) {
+        setClusterResources((prev) => ({
+          ...prev,
+          nvmeIopsPct: status === "resolved" ? 48 : 66,
+          nodes: prev.nodes.map((n) =>
+            n.name === "gitaly-02"
+              ? {
+                  ...n,
+                  status: status === "resolved" ? "healthy" : "degraded",
+                  cpuPct: status === "resolved" ? 54 : 71,
+                  memPct: status === "resolved" ? 63 : 74,
+                }
+              : n
+          ),
+        }))
+      }
       pushToast({
         title: `${id} → ${statusLabel[status]}`,
         description: target.title,
@@ -577,6 +612,7 @@ export function DashProvider({ children }: { children: React.ReactNode }) {
       setCommandOpen,
       pipelines,
       runners,
+      clusterResources,
       incidents,
       mrs,
       projects,
@@ -613,6 +649,7 @@ export function DashProvider({ children }: { children: React.ReactNode }) {
       setCommandOpen,
       pipelines,
       runners,
+      clusterResources,
       incidents,
       mrs,
       projects,

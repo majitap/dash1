@@ -1,11 +1,15 @@
 import React, { useMemo, useState } from "react"
 import {
-  AlertTriangle,
+  Activity,
   ArrowRight,
+  CheckCircle2,
   ChevronRight,
+  Cpu,
   Flame,
   GitPullRequest,
+  HardDrive,
   Play,
+  Radar,
   Server,
   ShieldCheck,
   Siren,
@@ -24,6 +28,7 @@ import {
   CLUSTER_INFO,
   CONTRIBUTORS,
   DAILY_PIPELINES,
+  TEAM_PRODUCTION_METRICS,
   YEAR_HEATMAP,
 } from "../data/mockData"
 import { cn, fmtInt, fmtPct, fmtRelativeTime } from "../lib/format"
@@ -39,11 +44,60 @@ import {
 type RangeKey = "7d" | "14d" | "30d" | "90d"
 type FeedFilter = "all" | "deploy" | "incident" | "security" | "access"
 
+function RadialGauge({
+  pct,
+  label,
+  sublabel,
+  color = "#4F46E5",
+}: {
+  pct: number
+  label: string
+  sublabel: string
+  color?: string
+}) {
+  const safe = Math.min(100, Math.max(0, pct))
+  const r = 46
+  const circ = Math.PI * r // semicircle length (~144.5)
+  const offset = circ - (safe / 100) * circ
+
+  return (
+    <div className="relative flex flex-col items-center justify-center">
+      <svg viewBox="0 0 120 72" className="w-[144px] h-[84px] overflow-visible">
+        <path
+          d="M 14 64 A 46 46 0 0 1 106 64"
+          fill="none"
+          stroke="currentColor"
+          className="text-slate-200 dark:text-slate-800"
+          strokeWidth="11"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 14 64 A 46 46 0 0 1 106 64"
+          fill="none"
+          stroke={color}
+          strokeWidth="11"
+          strokeDasharray={circ}
+          strokeDashoffset={offset}
+          strokeLinecap="round"
+          className="transition-all duration-700"
+        />
+      </svg>
+      <div className="absolute bottom-1 flex flex-col items-center">
+        <span className="font-mono text-[24px] font-extrabold leading-none tracking-[-0.03em] text-[var(--text-primary)] tabular-nums">
+          {label}
+        </span>
+        <span className="mt-1 text-[11.5px] font-medium text-[var(--text-muted)]">{sublabel}</span>
+      </div>
+    </div>
+  )
+}
+
 export function OverviewView() {
   const {
     setActivePage,
     pipelines,
     runners,
+    clusterResources,
     incidents,
     mrs,
     accessRequests,
@@ -76,11 +130,17 @@ export function OverviewView() {
   const rateDelta = rate7 - ratePrev7
 
   const onlineRunners = runners.filter((r) => r.status === "online")
+  const pausedRunners = runners.filter((r) => r.status === "paused" || r.status === "draining")
+  const offlineRunners = runners.filter((r) => r.status === "offline")
   const busySlots = onlineRunners.reduce((a, r) => a + r.activeJobs, 0)
   const totalSlots = onlineRunners.reduce((a, r) => a + r.maxJobs, 0)
   const slotUtilPct = totalSlots > 0 ? Math.round((busySlots / totalSlots) * 100) : 0
+  const avgQueueSec =
+    onlineRunners.reduce((a, r) => a + r.avgQueueSec, 0) / Math.max(1, onlineRunners.length)
 
-  const openS1 = incidents.find((i) => i.severity === "S1" && i.status !== "resolved")
+  const openIncidents = incidents.filter((i) => i.status !== "resolved")
+  const openS1 = openIncidents.find((i) => i.severity === "S1")
+  const openS2Count = openIncidents.filter((i) => i.severity === "S2").length
   const pendingAccess = accessRequests.filter((r) => r.status === "pending").length
   const openCriticalVulns = vulnerabilities.filter((v) => v.severity === "critical" && v.status !== "resolved").length
   const staleMRs = mrs.filter((m) => m.status === "open" && m.ageHours >= 48).length
@@ -99,6 +159,21 @@ export function OverviewView() {
     () => (feedFilter === "all" ? activities : activities.filter((a) => a.type === feedFilter)),
     [activities, feedFilter]
   )
+
+  const executorSummary = useMemo(() => {
+    const types = [
+      { key: "kubernetes", label: "Kubernetes" },
+      { key: "docker+machine", label: "Docker" },
+      { key: "macos-vm", label: "macOS M3" },
+      { key: "shell", label: "Shell" },
+    ] as const
+    return types.map(({ key, label }) => {
+      const list = runners.filter((r) => r.executor === key)
+      const active = list.reduce((a, r) => a + r.activeJobs, 0)
+      const max = list.reduce((a, r) => a + r.maxJobs, 0)
+      return { label, active, max, pct: max > 0 ? Math.round((active / max) * 100) : 0 }
+    })
+  }, [runners])
 
   const attentionItems = [
     ...(openS1
@@ -163,48 +238,6 @@ export function OverviewView() {
 
   return (
     <div className="space-y-6">
-      {/* Live S1 Incident Capsule Banner */}
-      {openS1 && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-rose-500/25 bg-rose-500/[0.07] dark:bg-rose-500/[0.12] px-4 py-3.5">
-          <div className="flex items-start sm:items-center gap-3 min-w-0">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-500 text-white shadow-xs">
-              <Siren className="size-4" />
-            </span>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <StatusBadge label="S1 장애 대응 중" tone="danger" pulse />
-                <span className="font-mono text-[12px] font-bold text-rose-700 dark:text-rose-300">
-                  {openS1.id}
-                </span>
-                <span className="text-[13.5px] font-bold text-[var(--text-primary)] truncate">
-                  {openS1.title}
-                </span>
-              </div>
-              <p className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
-                담당: {openS1.owner} · 경과 {openS1.durationMin}분 · {openS1.impact}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => updateIncidentStatus(openS1.id, "mitigated", "개요 대시보드에서 완화 상태로 전환")}
-              className="rounded-xl border border-rose-500/30 bg-[var(--bg-surface)] px-3 py-1.5 text-[12.5px] font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-500/10 transition-colors cursor-pointer"
-            >
-              완화 처리
-            </button>
-            <button
-              type="button"
-              onClick={() => setActivePage("incidents")}
-              className="inline-flex items-center gap-1 rounded-xl bg-rose-600 hover:bg-rose-700 px-3.5 py-1.5 text-[12.5px] font-semibold text-white transition-colors cursor-pointer"
-            >
-              대응 콘솔
-              <ChevronRight className="size-3.5" />
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Executive Header Strip */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
@@ -220,7 +253,7 @@ export function OverviewView() {
             </span>
           </div>
           <h2 className="mt-1 text-[24px] sm:text-[26px] font-extrabold tracking-[-0.03em] text-[var(--text-primary)]">
-            엔지니어링 인프라 컨트롤 플레인
+            실시간 인프라 상태 & 엔지니어링 컨트롤 플레인
           </h2>
         </div>
 
@@ -235,16 +268,295 @@ export function OverviewView() {
           </button>
           <button
             type="button"
-            onClick={() => setActivePage("runners")}
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] px-4 py-2.5 text-[13.5px] font-semibold text-[var(--text-primary)] transition-all cursor-pointer"
+            onClick={() => setActivePage("impact")}
+            className="inline-flex items-center gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/8 hover:bg-indigo-500/15 px-4 py-2.5 text-[13.5px] font-semibold text-indigo-700 dark:text-indigo-300 transition-all cursor-pointer"
           >
-            <Server className="size-4 text-[var(--text-muted)]" />
-            러너 클러스터
+            <Radar className="size-4" />
+            생산성 · 기여 레이더
           </button>
         </div>
       </div>
 
-      {/* 4 Primary KPI Cards */}
+      {/* ================================================================= */}
+      {/* PRIMARY LIVE OPS COMMAND DECK: 장애 상황 · 현재 자원 사용률 · 러너 가동률 */}
+      {/* ================================================================= */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+        {/* 1. 실시간 장애 상황 (Live Incident Status) */}
+        <section
+          className={cn(
+            "xl:col-span-4 rounded-[20px] border p-5 flex flex-col justify-between gap-4 transition-all",
+            openS1
+              ? "border-rose-500/35 bg-gradient-to-b from-rose-500/[0.08] via-[var(--bg-surface)] to-[var(--bg-surface)] shadow-md shadow-rose-500/5"
+              : "surface-card"
+          )}
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span
+                  className={cn(
+                    "flex size-8 items-center justify-center rounded-xl",
+                    openS1
+                      ? "bg-rose-500 text-white shadow-xs"
+                      : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                  )}
+                >
+                  {openS1 ? <Siren className="size-4" /> : <CheckCircle2 className="size-4" />}
+                </span>
+                <div>
+                  <h3 className="text-[15px] font-bold text-[var(--text-primary)]">실시간 장애 상황</h3>
+                  <p className="text-[12px] text-[var(--text-muted)]">코어 서비스 6종 실시간 헬스</p>
+                </div>
+              </div>
+              <StatusBadge
+                label={openS1 ? `S1 긴급 1 · S2 ${openS2Count}` : openIncidents.length > 0 ? `S2 완화 ${openIncidents.length}` : "전 서비스 정상"}
+                tone={openS1 ? "danger" : openIncidents.length > 0 ? "warning" : "success"}
+                pulse={Boolean(openS1)}
+              />
+            </div>
+
+            {openS1 ? (
+              <div className="mt-4 rounded-2xl border border-rose-500/25 bg-rose-500/[0.07] dark:bg-rose-500/[0.12] p-3.5">
+                <div className="flex items-center justify-between gap-2 text-[12px]">
+                  <span className="font-mono font-bold text-rose-600 dark:text-rose-300">
+                    {openS1.id} · {openS1.service}
+                  </span>
+                  <span className="font-mono font-semibold text-rose-600 dark:text-rose-300">
+                    경과 {openS1.durationMin}분
+                  </span>
+                </div>
+                <p className="mt-1 text-[13.5px] font-bold text-[var(--text-primary)] leading-snug">
+                  {openS1.title}
+                </p>
+                <p className="mt-1 text-[12px] text-[var(--text-secondary)]">
+                  온콜: {openS1.owner} · {openS1.impact}
+                </p>
+                <div className="mt-3 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => updateIncidentStatus(openS1.id, "mitigated", "개요 콘솔에서 트래픽 우회 완화 처리")}
+                    className="flex-1 rounded-xl border border-rose-500/30 bg-[var(--bg-surface)] py-1.5 text-[12px] font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-500/10 cursor-pointer"
+                  >
+                    완화 전환
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateIncidentStatus(openS1.id, "resolved", "개요 콘솔에서 정상 복구 확인 완료")}
+                    className="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-1.5 text-[12px] font-semibold text-white cursor-pointer"
+                  >
+                    복구 완료
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.07] p-3.5">
+                <div className="text-[13.5px] font-bold text-emerald-700 dark:text-emerald-300">
+                  긴급(S1) 장애 없음 · 모든 핵심 경로 정상
+                </div>
+                <p className="mt-1 text-[12px] text-[var(--text-secondary)]">
+                  최근 30일 평균 복구 시간(MTTR) 26분 · 현재 Primary 온콜: 강태훈
+                </p>
+              </div>
+            )}
+
+            {/* 6 Core Nodes Health Pills */}
+            <div className="mt-3.5 grid grid-cols-2 gap-2">
+              {clusterResources.nodes.map((node) => (
+                <div
+                  key={node.name}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 px-2.5 py-2 text-[12px]"
+                >
+                  <span className="font-mono font-semibold text-[var(--text-primary)] truncate">
+                    {node.name}
+                  </span>
+                  <span
+                    className={cn(
+                      "size-2 shrink-0 rounded-full",
+                      node.status === "healthy" && "bg-emerald-500",
+                      node.status === "degraded" && "bg-amber-500",
+                      node.status === "critical" && "bg-rose-500 animate-ping"
+                    )}
+                    title={node.status}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setActivePage("incidents")}
+            className="w-full inline-flex items-center justify-between rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--border-hairline)]/60 px-3.5 py-2 text-[12.5px] font-semibold text-[var(--text-primary)] transition-colors cursor-pointer"
+          >
+            <span>인시던트 대응 콘솔 · 90일 SLA 보기</span>
+            <ChevronRight className="size-4 text-[var(--text-muted)]" />
+          </button>
+        </section>
+
+        {/* 2. 현재 자원 사용률 (Live Infrastructure Resource Utilization) */}
+        <section className="surface-card xl:col-span-4 p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <div className="flex items-center gap-2">
+                <span className="flex size-8 items-center justify-center rounded-xl bg-sky-500/12 text-sky-600 dark:text-sky-400">
+                  <Cpu className="size-4" />
+                </span>
+                <div>
+                  <h3 className="text-[15px] font-bold text-[var(--text-primary)]">현재 클러스터 자원 사용률</h3>
+                  <p className="text-[12px] text-[var(--text-muted)]">GitLab Core · Gitaly · PostgreSQL · Redis</p>
+                </div>
+              </div>
+              <span className="font-mono text-[12px] font-semibold text-sky-600 dark:text-sky-400 tabular-nums">
+                {fmtInt(clusterResources.networkMbps)} Mbps
+              </span>
+            </div>
+
+            {/* 4 Key Resource Gauges */}
+            <div className="space-y-3.5">
+              {[
+                {
+                  label: "클러스터 CPU 사용률",
+                  sub: "전체 128 vCPU 할당",
+                  pct: clusterResources.cpuPct,
+                  color: clusterResources.cpuPct > 80 ? "bg-rose-500" : "bg-indigo-500",
+                },
+                {
+                  label: "클러스터 메모리 사용률",
+                  sub: "364 GB / 512 GB RAM",
+                  pct: clusterResources.memPct,
+                  color: clusterResources.memPct > 82 ? "bg-amber-500" : "bg-sky-500",
+                },
+                {
+                  label: "Gitaly NVMe IOPS 부하",
+                  sub: clusterResources.nvmeIopsPct > 75 ? "gitaly-02 포화 주의" : "정상 처리 구간",
+                  pct: clusterResources.nvmeIopsPct,
+                  color: clusterResources.nvmeIopsPct > 78 ? "bg-rose-500" : "bg-emerald-500",
+                },
+                {
+                  label: "PostgreSQL 커넥션 풀 · 디스크",
+                  sub: `PG 풀 ${clusterResources.pgPoolPct}% · 스토리지 ${clusterResources.diskPct}%`,
+                  pct: clusterResources.pgPoolPct,
+                  color: "bg-violet-500",
+                },
+              ].map((res) => (
+                <div key={res.label}>
+                  <div className="flex items-baseline justify-between gap-2 mb-1.5">
+                    <div>
+                      <span className="text-[13px] font-bold text-[var(--text-primary)]">{res.label}</span>
+                      <span className="ml-2 text-[11.5px] text-[var(--text-muted)]">{res.sub}</span>
+                    </div>
+                    <span
+                      className={cn(
+                        "font-mono text-[13.5px] font-extrabold tabular-nums",
+                        res.pct > 80 ? "text-rose-600 dark:text-rose-400" : "text-[var(--text-primary)]"
+                      )}
+                    >
+                      {res.pct}%
+                    </span>
+                  </div>
+                  <ProgressBar pct={res.pct} colorClass={res.color} heightClass="h-2" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--border-hairline)] text-center">
+            <div className="rounded-xl bg-[var(--bg-subtle)]/55 py-2 px-2">
+              <div className="text-[11px] text-[var(--text-muted)]">Redis 캐시</div>
+              <div className="font-mono text-[13.5px] font-bold text-[var(--text-primary)] tabular-nums">
+                {clusterResources.redisMemPct}%
+              </div>
+            </div>
+            <div className="rounded-xl bg-[var(--bg-subtle)]/55 py-2 px-2">
+              <div className="text-[11px] text-[var(--text-muted)]">스토리지</div>
+              <div className="font-mono text-[13.5px] font-bold text-[var(--text-primary)] tabular-nums">
+                {clusterResources.diskPct}%
+              </div>
+            </div>
+            <div className="rounded-xl bg-[var(--bg-subtle)]/55 py-2 px-2">
+              <div className="text-[11px] text-[var(--text-muted)]">Sidekiq 큐</div>
+              <div className="font-mono text-[13.5px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                {clusterResources.queueDepth}건
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. 러너 가동률 (Live Runner Fleet Utilization) */}
+        <section className="surface-card xl:col-span-4 p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                <span className="flex size-8 items-center justify-center rounded-xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400">
+                  <Server className="size-4" />
+                </span>
+                <div>
+                  <h3 className="text-[15px] font-bold text-[var(--text-primary)]">실시간 러너 가동률</h3>
+                  <p className="text-[12px] text-[var(--text-muted)]">평균 대기 {avgQueueSec.toFixed(1)}초 · 슬롯 점유</p>
+                </div>
+              </div>
+              <StatusBadge label={`온라인 ${onlineRunners.length}/${runners.length}`} tone="success" pulse />
+            </div>
+
+            <div className="flex items-center justify-between gap-4 py-1">
+              <RadialGauge
+                pct={slotUtilPct}
+                label={`${slotUtilPct}%`}
+                sublabel={`${busySlots} / ${totalSlots} 슬롯`}
+                color={slotUtilPct > 85 ? "#E11D48" : "#4F46E5"}
+              />
+              <div className="flex-1 space-y-2 text-[12.5px]">
+                <div className="flex items-center justify-between rounded-xl bg-emerald-500/10 px-3 py-1.5">
+                  <span className="font-medium text-emerald-700 dark:text-emerald-300">온라인 가동</span>
+                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
+                    {onlineRunners.length}대
+                  </span>
+                </div>
+                <div className="flex items-center justify-between rounded-xl bg-amber-500/10 px-3 py-1.5">
+                  <span className="font-medium text-amber-800 dark:text-amber-300">일시중지</span>
+                  <span className="font-mono font-bold text-amber-800 dark:text-amber-300 tabular-nums">
+                    {pausedRunners.length}대
+                  </span>
+                </div>
+                <div className="flex items-center justify-between rounded-xl bg-rose-500/10 px-3 py-1.5">
+                  <span className="font-medium text-rose-700 dark:text-rose-300">오프라인</span>
+                  <span className="font-mono font-bold text-rose-700 dark:text-rose-300 tabular-nums">
+                    {offlineRunners.length}대
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Per-Executor Live Bars */}
+            <div className="mt-3 space-y-2.5 pt-3 border-t border-[var(--border-hairline)]">
+              {executorSummary.map((ex) => (
+                <div key={ex.label} className="grid grid-cols-[84px_1fr_52px] items-center gap-2.5 text-[12px]">
+                  <span className="font-semibold text-[var(--text-secondary)] truncate">{ex.label}</span>
+                  <ProgressBar
+                    pct={ex.pct}
+                    colorClass={ex.pct > 80 ? "bg-amber-500" : "bg-indigo-500"}
+                    heightClass="h-1.5"
+                  />
+                  <span className="font-mono font-bold text-right text-[var(--text-primary)] tabular-nums">
+                    {ex.active}/{ex.max}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setActivePage("runners")}
+            className="w-full inline-flex items-center justify-between rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--border-hairline)]/60 px-3.5 py-2 text-[12.5px] font-semibold text-[var(--text-primary)] transition-colors cursor-pointer"
+          >
+            <span>러너 플릿 원격 제어 (일시중지 · 재시작)</span>
+            <ChevronRight className="size-4 text-[var(--text-muted)]" />
+          </button>
+        </section>
+      </div>
+
+      {/* 4 Secondary Operational & Engineering KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <MetricCard
           accent
@@ -260,18 +572,7 @@ export function OverviewView() {
           onClick={() => setActivePage("pipelines")}
         />
         <MetricCard
-          label="활성 러너 슬롯 가동률"
-          value={`${slotUtilPct}%`}
-          delta={`${busySlots}/${totalSlots} 슬롯`}
-          deltaPositive
-          subtext={`온라인 ${onlineRunners.length}/${runners.length}대`}
-          icon={<Server className="size-[18px]" />}
-          sparkData={[52, 58, 61, 66, 71, 64, slotUtilPct]}
-          sparkColor="#0EA5E9"
-          onClick={() => setActivePage("runners")}
-        />
-        <MetricCard
-          label="주간 머지 · 배포 처리량"
+          label="주간 머지 · 프로덕션 배포"
           value="84건"
           delta="+12.4%"
           deltaPositive
@@ -280,6 +581,15 @@ export function OverviewView() {
           sparkData={[58, 66, 71, 64, 79, 84]}
           sparkColor="#10B981"
           onClick={() => setActivePage("merge-requests")}
+        />
+        <MetricCard
+          label="프로덕션 기여 1위 팀"
+          value={TEAM_PRODUCTION_METRICS[0].team}
+          delta={`임팩트 ${TEAM_PRODUCTION_METRICS[0].prodImpactScore}점`}
+          deltaPositive
+          subtext={`주 ${TEAM_PRODUCTION_METRICS[0].weeklyDeploys}회 배포 · 생존율 ${TEAM_PRODUCTION_METRICS[0].codeSurvivalPct}%`}
+          icon={<Radar className="size-[18px]" />}
+          onClick={() => setActivePage("impact")}
         />
         <MetricCard
           label="보안 · 거버넌스 준수율"
@@ -318,7 +628,7 @@ export function OverviewView() {
             />
           </div>
 
-          <div className="h-[275px] w-full">
+          <div className="h-[265px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartSlice} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
                 <defs>
@@ -446,7 +756,130 @@ export function OverviewView() {
         </section>
       </div>
 
-      {/* Middle Row: 52-Week Contribution Heatmap (7) + Weekly Commit Leaders (5) */}
+      {/* Node-level Live Resource Matrix (6) + Real-time Activity Stream (6) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <section className="surface-card xl:col-span-6 p-5 sm:p-6">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-[16px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
+                핵심 인프라 노드별 실시간 자원
+              </h3>
+              <p className="text-[13px] text-[var(--text-muted)] mt-0.5">
+                CPU · 메모리 · 디스크 점유율 실시간 스냅샷
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-emerald-600 dark:text-emerald-400">
+              <Activity className="size-3.5" />
+              실시간 연동
+            </span>
+          </div>
+
+          <div className="space-y-2.5">
+            {clusterResources.nodes.map((node) => (
+              <div
+                key={node.name}
+                className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35 px-4 py-3"
+              >
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="min-w-0">
+                    <span className="font-mono text-[13px] font-bold text-[var(--text-primary)]">
+                      {node.name}
+                    </span>
+                    <span className="ml-2 text-[12px] text-[var(--text-muted)]">{node.role}</span>
+                  </div>
+                  <StatusBadge
+                    label={node.status === "healthy" ? "정상" : node.status === "degraded" ? "주의" : "과부하"}
+                    tone={node.status === "healthy" ? "success" : node.status === "degraded" ? "warning" : "danger"}
+                    pulse={node.status === "critical"}
+                  />
+                </div>
+                <div className="grid grid-cols-3 gap-3 text-[12px] tabular-nums">
+                  <div>
+                    <div className="flex justify-between text-[var(--text-muted)] mb-1">
+                      <span>CPU</span>
+                      <span className="font-mono font-bold text-[var(--text-primary)]">{node.cpuPct}%</span>
+                    </div>
+                    <ProgressBar pct={node.cpuPct} colorClass={node.cpuPct > 80 ? "bg-rose-500" : "bg-indigo-500"} heightClass="h-1.5" />
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-[var(--text-muted)] mb-1">
+                      <span>RAM</span>
+                      <span className="font-mono font-bold text-[var(--text-primary)]">{node.memPct}%</span>
+                    </div>
+                    <ProgressBar pct={node.memPct} colorClass={node.memPct > 80 ? "bg-amber-500" : "bg-sky-500"} heightClass="h-1.5" />
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-[var(--text-muted)] mb-1">
+                      <span className="inline-flex items-center gap-0.5">
+                        <HardDrive className="size-3" />
+                        Disk
+                      </span>
+                      <span className="font-mono font-bold text-[var(--text-primary)]">{node.diskPct}%</span>
+                    </div>
+                    <ProgressBar pct={node.diskPct} colorClass="bg-emerald-500" heightClass="h-1.5" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Live Activity Feed */}
+        <section className="surface-card xl:col-span-6 p-5 sm:p-6 flex flex-col">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 className="text-[16px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
+                최근 운영 활동 스트림
+              </h3>
+              <p className="text-[13px] text-[var(--text-muted)] mt-0.5">
+                배포 · 장애 · 보안 · 권한 변경 실시간 기록
+              </p>
+            </div>
+            <SegmentedTabs
+              value={feedFilter}
+              onChange={setFeedFilter}
+              options={[
+                { value: "all", label: "전체" },
+                { value: "deploy", label: "배포" },
+                { value: "incident", label: "장애" },
+                { value: "security", label: "보안" },
+              ]}
+            />
+          </div>
+
+          <div className="flex-1 divide-y divide-[var(--border-hairline)]">
+            {filteredActivities.slice(0, 6).map((act) => (
+              <div key={act.id} className="flex items-start justify-between gap-3 py-3 first:pt-1 last:pb-0">
+                <div className="flex items-start gap-3 min-w-0">
+                  <span
+                    className={cn(
+                      "mt-1.5 size-2.5 shrink-0 rounded-full ring-4",
+                      act.status === "critical" && "bg-rose-500 ring-rose-500/15",
+                      act.status === "warning" && "bg-amber-500 ring-amber-500/15",
+                      act.status === "good" && "bg-emerald-500 ring-emerald-500/15",
+                      act.status === "info" && "bg-indigo-500 ring-indigo-500/15"
+                    )}
+                  />
+                  <div className="min-w-0">
+                    <p className="text-[13.5px] font-semibold text-[var(--text-primary)] leading-snug">
+                      {act.title}
+                    </p>
+                    <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">
+                      <span className="font-medium text-[var(--text-secondary)]">{act.actor}</span> ·{" "}
+                      <span className="font-mono">{act.target}</span>
+                    </p>
+                  </div>
+                </div>
+                <span className="text-[12px] text-[var(--text-muted)] whitespace-nowrap tabular-nums">
+                  {fmtRelativeTime(act.minutesAgo)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* Bottom Row: 52-Week Contribution Heatmap (7) + Weekly Commit Leaders (5) */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <section className="surface-card xl:col-span-7 p-5 sm:p-6 flex flex-col justify-between">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -514,10 +947,10 @@ export function OverviewView() {
             <span>가장 활발한 요일: <strong className="text-[var(--text-primary)]">목요일 (평균 142건)</strong></span>
             <button
               type="button"
-              onClick={() => setActivePage("commits")}
+              onClick={() => setActivePage("impact")}
               className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
             >
-              상세 커밋 분석
+              팀 · 개인 기여 레이더 분석
               <ArrowRight className="size-3.5" />
             </button>
           </div>
@@ -579,150 +1012,6 @@ export function OverviewView() {
                 </div>
               )
             })}
-          </div>
-        </section>
-      </div>
-
-      {/* Bottom Row: Runner Live Fleet (6) + Real-time Activity Feed (6) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <section className="surface-card xl:col-span-6 p-5 sm:p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h3 className="text-[16px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
-                러너 클러스터 실시간 현황
-              </h3>
-              <p className="text-[13px] text-[var(--text-muted)] mt-0.5">
-                주요 실행기 노드별 CPU · 잡 슬롯 점유율
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setActivePage("runners")}
-              className="text-[12.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-            >
-              러너 관리
-            </button>
-          </div>
-
-          <div className="space-y-3">
-            {runners.slice(0, 5).map((r) => {
-              const slotPct = Math.round((r.activeJobs / r.maxJobs) * 100)
-              return (
-                <div
-                  key={r.id}
-                  className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35 px-4 py-3"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="font-mono text-[13px] font-bold text-[var(--text-primary)] truncate">
-                        {r.name}
-                      </span>
-                      <span className="hidden sm:inline-block rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
-                        {r.executor}
-                      </span>
-                    </div>
-                    <StatusBadge
-                      label={
-                        r.status === "online"
-                          ? "온라인"
-                          : r.status === "paused"
-                          ? "일시중지"
-                          : r.status === "draining"
-                          ? "드레인"
-                          : "오프라인"
-                      }
-                      tone={
-                        r.status === "online"
-                          ? "success"
-                          : r.status === "paused" || r.status === "draining"
-                          ? "warning"
-                          : "danger"
-                      }
-                    />
-                  </div>
-                  <div className="mt-2.5 grid grid-cols-2 gap-4 text-[12px]">
-                    <div>
-                      <div className="flex justify-between text-[var(--text-muted)] mb-1 tabular-nums">
-                        <span>잡 슬롯</span>
-                        <span className="font-semibold text-[var(--text-primary)]">
-                          {r.activeJobs}/{r.maxJobs}
-                        </span>
-                      </div>
-                      <ProgressBar
-                        pct={slotPct}
-                        colorClass={slotPct > 85 ? "bg-amber-500" : "bg-indigo-500"}
-                        heightClass="h-1.5"
-                      />
-                    </div>
-                    <div>
-                      <div className="flex justify-between text-[var(--text-muted)] mb-1 tabular-nums">
-                        <span>CPU 부하</span>
-                        <span className="font-semibold text-[var(--text-primary)]">{r.cpuPct}%</span>
-                      </div>
-                      <ProgressBar
-                        pct={r.cpuPct}
-                        colorClass={r.cpuPct > 80 ? "bg-rose-500" : "bg-sky-500"}
-                        heightClass="h-1.5"
-                      />
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        {/* Live Activity Feed */}
-        <section className="surface-card xl:col-span-6 p-5 sm:p-6 flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div>
-              <h3 className="text-[16px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
-                최근 운영 활동 스트림
-              </h3>
-              <p className="text-[13px] text-[var(--text-muted)] mt-0.5">
-                배포 · 장애 · 보안 · 권한 변경 실시간 기록
-              </p>
-            </div>
-            <SegmentedTabs
-              value={feedFilter}
-              onChange={setFeedFilter}
-              options={[
-                { value: "all", label: "전체" },
-                { value: "deploy", label: "배포" },
-                { value: "incident", label: "장애" },
-                { value: "security", label: "보안" },
-              ]}
-            />
-          </div>
-
-          <div className="flex-1 divide-y divide-[var(--border-hairline)]">
-            {filteredActivities.slice(0, 6).map((act) => (
-              <div key={act.id} className="flex items-start justify-between gap-3 py-3 first:pt-1 last:pb-0">
-                <div className="flex items-start gap-3 min-w-0">
-                  <span
-                    className={cn(
-                      "mt-1.5 size-2.5 shrink-0 rounded-full ring-4",
-                      act.status === "critical" && "bg-rose-500 ring-rose-500/15",
-                      act.status === "warning" && "bg-amber-500 ring-amber-500/15",
-                      act.status === "good" && "bg-emerald-500 ring-emerald-500/15",
-                      act.status === "info" && "bg-indigo-500 ring-indigo-500/15"
-                    )}
-                  />
-                  <div className="min-w-0">
-                    <p className="text-[13.5px] font-semibold text-[var(--text-primary)] leading-snug">
-                      {act.title}
-                    </p>
-                    <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">
-                      <span className="font-medium text-[var(--text-secondary)]">{act.actor}</span> ·{" "}
-                      <span className="font-mono">{act.target}</span>
-                    </p>
-                  </div>
-                </div>
-                <span className="text-[12px] text-[var(--text-muted)] whitespace-nowrap tabular-nums">
-                  {fmtRelativeTime(act.minutesAgo)}
-                </span>
-              </div>
-            ))}
           </div>
         </section>
       </div>

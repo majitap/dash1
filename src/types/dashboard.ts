@@ -3,12 +3,83 @@ export type PageId =
   | "pipelines"
   | "runners"
   | "incidents"
+  | "impact"
   | "commits"
   | "merge-requests"
   | "projects"
   | "users-access"
   | "security-audit"
   | "storage-upgrade"
+
+export interface ClusterResourceState {
+  cpuPct: number
+  memPct: number
+  diskPct: number
+  nvmeIopsPct: number
+  pgPoolPct: number
+  redisMemPct: number
+  networkMbps: number
+  queueDepth: number
+  nodes: {
+    name: string
+    role: string
+    status: "healthy" | "degraded" | "critical"
+    cpuPct: number
+    memPct: number
+    diskPct: number
+  }[]
+}
+
+export type QuadrantType = "ace" | "hero" | "solo" | "quiet"
+
+export interface EngineerImpactProfile {
+  id: number
+  name: string
+  handle: string
+  department: string
+  role: string
+  avatarColor: string
+  quadrant: QuadrantType
+  productionImpactScore: number // 0-100 (X axis)
+  reviewCollabScore: number // 0-100 (Y axis)
+  prodDeploys30d: number
+  mergedMRs30d: number
+  reviewsGiven30d: number
+  avgReviewResponseHr: number
+  codeSurvivalPct: number // % surviving 21d without revert/rework
+  tinyCommitRatioPct: number // <5 lines trivial commit %
+  rubberStampPct: number // <60s no-comment approval %
+  afterHoursPct: number // 22:00+ or weekend %
+  netLinesDelta: number // additions - deletions (negative = cleaner)
+  statusNote?: string // e.g. "정상 활동" | "신규 온보딩" | "설계 집중" | "확인 필요"
+  primaryService: string
+}
+
+export interface TeamProductionMetric {
+  team: string
+  members: number
+  prodImpactScore: number
+  weeklyDeploys: number
+  changeFailurePct: number
+  codeSurvivalPct: number
+  avgLeadTimeHr: number
+  mix: {
+    feat: number
+    fix: number
+    refactor: number
+    infra: number
+  }
+}
+
+export interface BusFactorRisk {
+  projectPath: string
+  ownerName: string
+  ownerDept: string
+  ownershipPct: number
+  activeContributors: number
+  riskLevel: "high" | "medium"
+  note: string
+}
 
 export type PipelineStatus = "success" | "failed" | "running" | "canceled"
 export type StageStatus = "success" | "failed" | "running" | "skipped" | "pending"
